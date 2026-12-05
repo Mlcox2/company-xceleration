@@ -3,7 +3,7 @@ export const TrustBar = () => {
     // We duplicate the logos to create a seamless infinite scroll
     const logos: { src?: string; name?: string }[] = [
         { src: "/assets/logos/logo-1.png" },
-        { name: "A Psychiatric Hospital" },
+        { name: "Serving clients in psychiatric hospital settings" },
         { src: "/assets/logos/logo-2.png" },
         { name: "OptimaCare360" },
         { src: "/assets/logos/logo-3.png" },
