@@ -37,12 +37,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
         linkedin: "https://www.linkedin.com/in/kim-riggs-935baa3a4"
     },
     {
-        name: "Martezia S Lambson",
-        role: "Billing Specialist",
-        image: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/nSmi03CFhTx89dc3EbIf/media/69596e2374830341e1df7454.jpeg",
-        bio: "Tezia is the Billing and Auditing Specialist for Company Xcelerations with a focus on accuracy, compliance, and process improvement. She manages the billing process and reviews, audits, and financial documentation while collaborating closely with internal teams to support efficient and transparent consulting operations."
-    },
-    {
         name: "Deepa Hasija MD",
         role: "Child, Adolescent & Adult Psychiatrist",
         image: "/assets/images/deepa-hasija.jpg",
