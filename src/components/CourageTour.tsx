@@ -1,10 +1,14 @@
 import { motion } from 'framer-motion';
+import { BookMockup } from './BookMockup';
 
 const STEPS = [
     { n: '01', t: "When a company books us in a city, we visit local schools while we're there, at no charge." },
     { n: '02', t: 'We talk with kids about learning differently and thinking outside the box.' },
     { n: '03', t: "We give away copies of Matthew's first book, The Courage to Learn Differently." },
 ];
+
+
+const FEATURED = { q: 'I feel that I am not alone.', a: 'Stella D.' };
 
 const QUOTES = [
     { q: 'I learn a lot from this class. I hope you have another class soon.', a: 'Manuel V.' },
@@ -42,8 +46,25 @@ export const CourageTour = () => (
                             </li>
                         ))}
                     </ol>
+                    <div className="flex items-center gap-6 mb-8">
+                        <BookMockup
+                            cover="/assets/images/courage-cover.jpg"
+                            spine="/assets/images/courage-spine.jpg"
+                            alt="The Courage to Learn Differently by Matthew Cox and Erica WalkingStick"
+                            ratio={1.295}
+                            sizeClass="[--w:84px] md:[--w:96px]"
+                            className="shrink-0 mr-2"
+                            shadow={false}
+                        />
+                        <p className="text-base text-text-secondary leading-relaxed">
+                            Matthew wrote <em>The Courage to Learn Differently</em> with Erica WalkingStick. The copies we give to students come from it.
+                        </p>
+                    </div>
                     <p className="text-lg text-text-secondary leading-relaxed">
                         A sponsor can cover the cost of the books and put their name on the visit. It costs little and the school remembers it.
+                    </p>
+                    <p className="mt-4 text-base text-text-secondary leading-relaxed">
+                        We also help fund Christmas for local families when we can. It's just something we like to do.
                     </p>
                 </motion.div>
 
@@ -63,7 +84,12 @@ export const CourageTour = () => (
                 </motion.figure>
             </div>
 
-            <div className="max-w-6xl mx-auto mt-20 rounded-3xl bg-primary/5 border border-primary/10 px-6 py-12 md:px-12 md:py-14">
+            <div className="max-w-4xl mx-auto mt-20 text-center">
+                <p className="text-3xl md:text-5xl font-heading font-bold text-navy leading-tight">&ldquo;{FEATURED.q}&rdquo;</p>
+                <p className="mt-4 text-sm font-bold uppercase tracking-widest text-accent-dark">{FEATURED.a}, parent</p>
+            </div>
+
+            <div className="max-w-6xl mx-auto mt-12 rounded-3xl bg-primary/5 border border-primary/10 px-6 py-12 md:px-12 md:py-14">
                 <p className="text-xs font-bold tracking-[0.2em] uppercase text-accent-dark mb-3 text-center">From our workshops</p>
                 <h3 className="text-2xl md:text-4xl font-bold font-heading text-navy text-center mb-10">What parents said after we presented.</h3>
                 <div className="columns-1 md:columns-2 lg:columns-3 gap-5">
