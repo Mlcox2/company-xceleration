@@ -10,6 +10,7 @@ export const Offers = () => {
             desc: 'A 12-month engagement to install the full operating system with your leadership team: meeting rhythm, quarterly priorities, scorecards and real accountability. Bloom Growth OS, EOS, Scaling Up, or the system you already run.',
             href: '/booking',
             cta: 'Learn More',
+            image: '/assets/images/offer-implementation.jpg',
         },
         {
             icon: Users,
@@ -17,6 +18,7 @@ export const Offers = () => {
             desc: 'Ongoing coaching for founders and their managers, grounded in 20 years of building, scaling and exiting real companies. The system only works when the humans running it change how they lead.',
             href: '/booking',
             cta: 'Learn More',
+            image: '/assets/images/offer-coaching.jpg',
         },
         {
             icon: Mountain,
@@ -46,7 +48,7 @@ export const Offers = () => {
                             className="rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-primary/50 transition-colors group flex flex-col overflow-hidden"
                         >
                             {offer.image ? (
-                                <img src={offer.image} alt={offer.title} loading="lazy" className="w-full h-48 object-cover" />
+                                <img src={offer.image} alt={offer.title} loading="lazy" className="w-full h-48 object-cover object-top" />
                             ) : (
                                 <div className="h-48 bg-gradient-to-br from-navy via-[#1d2b4d] to-primary/80 flex items-center justify-center relative overflow-hidden">
                                     <offer.icon className="w-20 h-20 text-white/90 group-hover:scale-110 transition-transform duration-500" strokeWidth={1.25} />
