@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { BookMockup } from './BookMockup';
 
 const STEPS = [
     { n: '01', t: "When a company books us in a city, we visit local schools while we're there, at no charge." },
@@ -6,8 +7,6 @@ const STEPS = [
     { n: '03', t: "We give away copies of Matthew's first book, The Courage to Learn Differently." },
 ];
 
-// Add Christmas photos here as { src, alt }. Empty slots show as placeholders until photos exist.
-const GIVING_PHOTOS: { src: string; alt: string }[] = [];
 
 const FEATURED = { q: 'I feel that I am not alone.', a: 'Stella D.' };
 
@@ -47,8 +46,25 @@ export const CourageTour = () => (
                             </li>
                         ))}
                     </ol>
+                    <div className="flex items-center gap-6 mb-8">
+                        <BookMockup
+                            cover="/assets/images/courage-cover.jpg"
+                            spine="/assets/images/courage-spine.jpg"
+                            alt="The Courage to Learn Differently by Matthew Cox and Erica WalkingStick"
+                            ratio={1.295}
+                            sizeClass="[--w:84px] md:[--w:96px]"
+                            className="shrink-0 mr-2"
+                            shadow={false}
+                        />
+                        <p className="text-base text-text-secondary leading-relaxed">
+                            Matthew wrote <em>The Courage to Learn Differently</em> with Erica WalkingStick. The copies we give to students come from it.
+                        </p>
+                    </div>
                     <p className="text-lg text-text-secondary leading-relaxed">
                         A sponsor can cover the cost of the books and put their name on the visit. It costs little and the school remembers it.
+                    </p>
+                    <p className="mt-4 text-base text-text-secondary leading-relaxed">
+                        We also help fund Christmas for local families when we can. It's just something we like to do.
                     </p>
                 </motion.div>
 
@@ -66,23 +82,6 @@ export const CourageTour = () => (
                         className="w-full aspect-[4/3] object-cover"
                     />
                 </motion.figure>
-            </div>
-
-            <div className="max-w-6xl mx-auto mt-20 rounded-3xl bg-navy text-white px-6 py-12 md:px-12 md:py-14">
-                <div className="grid lg:grid-cols-5 gap-10 items-center">
-                    <div className="lg:col-span-2">
-                        <p className="text-xs font-bold tracking-[0.2em] uppercase text-accent mb-3">Giving back</p>
-                        <h3 className="text-2xl md:text-4xl font-bold font-heading leading-tight mb-5">We've funded Christmas for families who needed it.</h3>
-                        <p className="text-white/80 text-lg leading-relaxed">Speaking is only part of it. Matthew and Dan have also paid for Christmas for kids and families, more than once.</p>
-                    </div>
-                    <div className="lg:col-span-3 grid grid-cols-3 gap-3 md:gap-4">
-                        {(GIVING_PHOTOS.length ? GIVING_PHOTOS : [1, 2, 3].map((n) => ({ src: '', alt: `Photo slot ${n}` }))).map((ph, i) => (
-                            ph.src
-                                ? <img key={ph.src} src={ph.src} alt={ph.alt} loading="lazy" className="w-full aspect-[3/4] object-cover rounded-2xl" />
-                                : <div key={i} className="w-full aspect-[3/4] rounded-2xl border-2 border-dashed border-white/30 flex items-center justify-center text-xs text-white/50">Photo</div>
-                        ))}
-                    </div>
-                </div>
             </div>
 
             <div className="max-w-4xl mx-auto mt-20 text-center">
