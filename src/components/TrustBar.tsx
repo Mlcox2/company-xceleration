@@ -20,7 +20,9 @@ export const TrustBar = () => {
     const carouselLogos = [...logos, ...logos, ...logos];
 
     return (
-        <section className="bg-slate-50 py-10 border-y border-slate-200 relative z-20">
+        <section className="bg-background pt-12 md:pt-16 pb-14 md:pb-16 relative z-20">
+            <div className="container mx-auto px-6">
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-md py-10 overflow-hidden">
             <div className="container mx-auto px-6 mb-8 text-center">
                 <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">
                     Trusted by Leading Organizations
@@ -29,8 +31,8 @@ export const TrustBar = () => {
 
             <div className="relative overflow-hidden w-full">
                 {/* Gradient Masks */}
-                <div className="absolute top-0 left-0 w-20 h-full bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
-                <div className="absolute top-0 right-0 w-20 h-full bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
+                <div className="absolute top-0 left-0 w-20 h-full bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+                <div className="absolute top-0 right-0 w-20 h-full bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
                 {/* Track */}
                 <div className="flex w-max animate-scroll hover:[animation-play-state:paused] items-center">
@@ -50,6 +52,8 @@ export const TrustBar = () => {
                         </div>
                     ))}
                 </div>
+            </div>
+            </div>
             </div>
         </section>
     );
