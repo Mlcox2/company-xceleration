@@ -2,28 +2,16 @@ interface BookMockupProps {
     /** Tailwind classes that set the --w custom property, e.g. "[--w:256px] md:[--w:320px]" */
     sizeClass?: string;
     className?: string;
-    cover?: string;
-    spine?: string;
-    alt?: string;
-    /** Height as a multiple of width. Default 1.5 (6x9 trim). */
-    ratio?: number;
 }
 
 /**
  * CSS 3D book built from the final printer sleeve: the front cover and spine are
  * the unaltered artwork. Thickness is 0.5in on a 6in-wide cover (about 8.33% of width).
  */
-export const BookMockup = ({
-    sizeClass = "[--w:256px] md:[--w:320px]",
-    className = "",
-    cover = "/assets/images/hidden-os-cover.jpg",
-    spine = "/assets/images/hidden-os-spine.jpg",
-    alt = "The Hidden Operating System by Matthew and Daniel Cox",
-    ratio = 1.5,
-}: BookMockupProps) => (
+export const BookMockup = ({ sizeClass = "[--w:256px] md:[--w:320px]", className = "" }: BookMockupProps) => (
     <div
-        className={`relative w-[var(--w)] group ${sizeClass} ${className}`}
-        style={{ perspective: "1800px", height: `calc(var(--w) * ${ratio})` }}
+        className={`relative w-[var(--w)] h-[calc(var(--w)*1.5)] group ${sizeClass} ${className}`}
+        style={{ perspective: "1800px" }}
     >
         <div
             className="absolute inset-0 transition-transform duration-700 ease-out motion-reduce:transition-none [transform:rotateY(28deg)_rotateX(3deg)] group-hover:[transform:rotateY(12deg)_rotateX(1deg)]"
@@ -31,8 +19,8 @@ export const BookMockup = ({
         >
             {/* Front cover, unaltered artwork */}
             <img
-                src={cover}
-                alt={alt}
+                src="/assets/images/hidden-os-cover.jpg"
+                alt="The Hidden Operating System by Matthew and Daniel Cox"
                 className="absolute inset-0 w-full h-full rounded-r-sm shadow-2xl"
                 style={{ transform: "translateZ(calc(var(--w) * 0.0417))", backfaceVisibility: "hidden" }}
             />
@@ -42,7 +30,7 @@ export const BookMockup = ({
                 className="absolute top-0 left-0 h-full"
                 style={{
                     width: "calc(var(--w) * 0.0833)",
-                    backgroundImage: `url(${spine})`,
+                    backgroundImage: "url(/assets/images/hidden-os-spine.jpg)",
                     backgroundSize: "100% 100%",
                     transform: "translateX(calc(var(--w) * -0.0417)) rotateY(-90deg)",
                     backfaceVisibility: "hidden",

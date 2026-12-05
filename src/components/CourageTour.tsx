@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { BookMockup } from './BookMockup';
 
 const STEPS = [
     { n: '01', t: "When a company books us in a city, we visit local schools while we're there, at no charge." },
@@ -28,19 +27,6 @@ export const CourageTour = () => (
                             </li>
                         ))}
                     </ol>
-                    <div className="flex items-center gap-6 mb-8">
-                        <BookMockup
-                            cover="/assets/images/courage-cover.jpg"
-                            spine="/assets/images/courage-spine.jpg"
-                            alt="The Courage to Learn Differently by Matthew Cox and Erica WalkingStick"
-                            ratio={1.295}
-                            sizeClass="[--w:110px] md:[--w:132px]"
-                            className="shrink-0 mr-4 mb-4"
-                        />
-                        <p className="text-base text-text-secondary leading-relaxed">
-                            Matthew wrote <em>The Courage to Learn Differently</em> with Erica WalkingStick. The copies we give to students come from it.
-                        </p>
-                    </div>
                     <p className="text-lg text-text-secondary leading-relaxed">
                         A sponsor can cover the cost of the books and put their name on the visit. It costs little and the school remembers it.
                     </p>
