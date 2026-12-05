@@ -43,7 +43,7 @@ export const TrustBar = () => {
                                 <img
                                     src={item.src}
                                     alt="Client Logo"
-                                    className="w-32 md:w-40 h-16 object-contain opacity-80 hover:opacity-100 transition-all duration-300 mix-blend-multiply"
+                                    className="w-32 md:w-40 h-16 object-contain grayscale contrast-125 opacity-70 hover:opacity-100 transition-all duration-300 mix-blend-multiply"
                                 />
                             ) : (
                                 <span className="h-16 flex items-center whitespace-nowrap font-heading font-bold text-lg md:text-xl tracking-tight text-slate-500">
