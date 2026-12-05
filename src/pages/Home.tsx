@@ -4,6 +4,7 @@ import { TrustBar } from '../components/TrustBar';
 import { PainPoints } from '../components/PainPoints';
 import { Solution } from '../components/Solution';
 import { Brothers } from '../components/Brothers';
+import { CourageTour } from '../components/CourageTour';
 import { Watch } from '../components/Watch';
 import { Speaking } from '../components/Speaking';
 import { Book } from '../components/Book';
@@ -25,6 +26,7 @@ export const Home = () => {
 				<Team leadsOnly />
 				<Solution />
 				<Speaking />
+				<CourageTour />
 					<Watch />
 				<Book />
 				<Offers />

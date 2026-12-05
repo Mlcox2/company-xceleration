@@ -53,7 +53,7 @@ const VideoCard = ({ id, title, sub, ratio, className, delay }: { id: string; ti
 };
 
 export const Watch = () => (
-    <section id="watch" className="py-24 bg-white border-y border-slate-200">
+    <section id="watch" className="py-24 bg-background">
         <div className="container mx-auto px-6">
             <div className="max-w-3xl mx-auto text-center mb-14">
                 <h2 className="text-3xl md:text-5xl font-bold font-heading text-navy mb-6">Leadership in about a minute</h2>
