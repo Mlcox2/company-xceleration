@@ -28,6 +28,7 @@ export const TrustBar = () => {
                 <p className="text-base md:text-lg font-bold text-navy uppercase tracking-widest">
                     Trusted by Leading Organizations
                 </p>
+                <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-[#D4A72C]" />
             </div>
 
             <div className="relative overflow-hidden w-full">
