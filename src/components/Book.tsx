@@ -5,7 +5,7 @@ import { BookMockup } from './BookMockup';
 
 export const Book = () => {
     return (
-        <section id="book" className="py-24 bg-background relative overflow-hidden">
+        <section id="book" className="py-24 bg-white border-y border-slate-200 relative overflow-hidden">
             <div className="container mx-auto px-6">
                 <div className="grid lg:grid-cols-2 gap-16 items-center">
                     <motion.div

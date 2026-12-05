@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
 
 export const Brothers = () => (
-    <section className="py-24 bg-background">
+    <section className="py-12 md:py-16 bg-background">
         <div className="container mx-auto px-6">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-6xl mx-auto rounded-3xl bg-primary/5 border border-primary/10 px-6 py-10 md:px-14 md:py-16">
                 <motion.figure
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
