@@ -8,16 +8,16 @@ export const Brothers = () => (
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200"
+                    className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 max-w-md mx-auto lg:mx-0 w-full"
                 >
                     <img
-                        src="/assets/images/brothers.jpg"
-                        alt="Matthew and Dan Cox"
+                        src="/assets/images/brothers-pizza.jpg"
+                        alt="Matthew and Dan Cox at a Chicago pizza place with Uncle Chotch"
                         loading="lazy"
-                        className="w-full aspect-[3/2] object-cover"
+                        className="w-full aspect-[4/5] object-cover"
                     />
-                    <figcaption className="absolute inset-x-0 bottom-0 px-5 py-4 bg-gradient-to-t from-black/70 to-transparent text-white font-semibold">
-                        Matthew &amp; Dan Cox
+                    <figcaption className="px-5 py-4 bg-white text-text-secondary text-sm leading-snug">
+                        <span className="font-semibold text-navy">Matthew &amp; Dan Cox.</span> On a business trip to Chicago, stopping for pizza and making a new friend in Uncle Chotch.
                     </figcaption>
                 </motion.figure>
 
