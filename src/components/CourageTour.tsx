@@ -6,6 +6,21 @@ const STEPS = [
     { n: '03', t: "We give away copies of Matthew's first book, The Courage to Learn Differently." },
 ];
 
+const QUOTES = [
+    { q: 'I learn a lot from this class. I hope you have another class soon.', a: 'Manuel V.' },
+    { q: "Thank you for your wonderful presentation. Help me a lot about how to work with my feelings and my son's feelings. I believe my dreams and my son's dreams can be true.", a: 'Jenny A.' },
+    { q: 'Excellent presentation. I hope we can get you to present in San Marino.', a: 'Valerie K.' },
+    { q: 'Thank you. Benefitted from having my husband attend with me. Hearing about his experience and the information about parent\'s rights I did not know.', a: 'Diane R.' },
+    { q: "Great job Matt and Kelly. I really like the changes you've made, and how the famous people with disabilities were scattered throughout, rather than the closing. I'm still a fan!", a: 'Robyn W.' },
+    { q: 'More please! Thank you very much.', a: 'Grant R.' },
+    { q: "I feel my eyes have been opened more about embracing what my child's needs are and how I can assist and understand more fully. Thank you! P.S. I especially enjoyed the parent collaboration component.", a: 'Debra K.' },
+    { q: "It was right on. Thank you for bringing the children's point of view into focus for those who do not naturally see it.", a: 'Jason H.' },
+    { q: 'Thank you. I learned that I am doing many things right, but still have years of work, love and hope ahead. Looking forward to the next one.', a: 'Sandy H.' },
+    { q: 'It was a really nice meeting, it help me a lot to understand my son disability. It gave me hope for my son education.', a: 'Karina C.' },
+    { q: 'It was very helpful and I feel that I am not alone.', a: 'Stella D.' },
+    { q: 'Nice presentation! Very therapeutic! Good ideas!', a: 'Ian M.' },
+];
+
 export const CourageTour = () => (
     <section id="courage-tour" className="py-24 bg-white border-y border-slate-200">
         <div className="container mx-auto px-6">
@@ -46,6 +61,19 @@ export const CourageTour = () => (
                         className="w-full aspect-[4/3] object-cover"
                     />
                 </motion.figure>
+            </div>
+
+            <div className="max-w-6xl mx-auto mt-20 rounded-3xl bg-primary/5 border border-primary/10 px-6 py-12 md:px-12 md:py-14">
+                <p className="text-xs font-bold tracking-[0.2em] uppercase text-accent-dark mb-3 text-center">From our workshops</p>
+                <h3 className="text-2xl md:text-4xl font-bold font-heading text-navy text-center mb-10">What parents said after we presented.</h3>
+                <div className="columns-1 md:columns-2 lg:columns-3 gap-5">
+                    {QUOTES.map((x) => (
+                        <figure key={x.a} className="break-inside-avoid bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-5">
+                            <blockquote className="text-text-secondary leading-relaxed">&ldquo;{x.q}&rdquo;</blockquote>
+                            <figcaption className="mt-4 text-sm font-bold text-navy">{x.a}</figcaption>
+                        </figure>
+                    ))}
+                </div>
             </div>
         </div>
     </section>
