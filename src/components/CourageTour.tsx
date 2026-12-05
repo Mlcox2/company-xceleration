@@ -6,6 +6,11 @@ const STEPS = [
     { n: '03', t: "We give away copies of Matthew's first book, The Courage to Learn Differently." },
 ];
 
+// Add Christmas photos here as { src, alt }. Empty slots show as placeholders until photos exist.
+const GIVING_PHOTOS: { src: string; alt: string }[] = [];
+
+const FEATURED = { q: 'I feel that I am not alone.', a: 'Stella D.' };
+
 const QUOTES = [
     { q: 'I learn a lot from this class. I hope you have another class soon.', a: 'Manuel V.' },
     { q: "Thank you for your wonderful presentation. Help me a lot about how to work with my feelings and my son's feelings. I believe my dreams and my son's dreams can be true.", a: 'Jenny A.' },
@@ -63,7 +68,29 @@ export const CourageTour = () => (
                 </motion.figure>
             </div>
 
-            <div className="max-w-6xl mx-auto mt-20 rounded-3xl bg-primary/5 border border-primary/10 px-6 py-12 md:px-12 md:py-14">
+            <div className="max-w-6xl mx-auto mt-20 rounded-3xl bg-navy text-white px-6 py-12 md:px-12 md:py-14">
+                <div className="grid lg:grid-cols-5 gap-10 items-center">
+                    <div className="lg:col-span-2">
+                        <p className="text-xs font-bold tracking-[0.2em] uppercase text-accent mb-3">Giving back</p>
+                        <h3 className="text-2xl md:text-4xl font-bold font-heading leading-tight mb-5">We've funded Christmas for families who needed it.</h3>
+                        <p className="text-white/80 text-lg leading-relaxed">Speaking is only part of it. Matthew and Dan have also paid for Christmas for kids and families, more than once.</p>
+                    </div>
+                    <div className="lg:col-span-3 grid grid-cols-3 gap-3 md:gap-4">
+                        {(GIVING_PHOTOS.length ? GIVING_PHOTOS : [1, 2, 3].map((n) => ({ src: '', alt: `Photo slot ${n}` }))).map((ph, i) => (
+                            ph.src
+                                ? <img key={ph.src} src={ph.src} alt={ph.alt} loading="lazy" className="w-full aspect-[3/4] object-cover rounded-2xl" />
+                                : <div key={i} className="w-full aspect-[3/4] rounded-2xl border-2 border-dashed border-white/30 flex items-center justify-center text-xs text-white/50">Photo</div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            <div className="max-w-4xl mx-auto mt-20 text-center">
+                <p className="text-3xl md:text-5xl font-heading font-bold text-navy leading-tight">&ldquo;{FEATURED.q}&rdquo;</p>
+                <p className="mt-4 text-sm font-bold uppercase tracking-widest text-accent-dark">{FEATURED.a}, parent</p>
+            </div>
+
+            <div className="max-w-6xl mx-auto mt-12 rounded-3xl bg-primary/5 border border-primary/10 px-6 py-12 md:px-12 md:py-14">
                 <p className="text-xs font-bold tracking-[0.2em] uppercase text-accent-dark mb-3 text-center">From our workshops</p>
                 <h3 className="text-2xl md:text-4xl font-bold font-heading text-navy text-center mb-10">What parents said after we presented.</h3>
                 <div className="columns-1 md:columns-2 lg:columns-3 gap-5">
