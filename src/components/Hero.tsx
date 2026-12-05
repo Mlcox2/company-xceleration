@@ -54,14 +54,18 @@ export const Hero = () => {
                     <div className="absolute -inset-4 bg-primary/20 rounded-2xl blur-3xl group-hover:bg-primary/30 transition-colors" />
                     <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
                         <img
-                            src="/assets/images/hero-graphic.jpg"
-                            alt="Dashboard Preview"
-                            className="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            src="https://i.ytimg.com/vi/VB2zKRbt3Bk/maxresdefault.jpg"
+                            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://i.ytimg.com/vi/VB2zKRbt3Bk/hqdefault.jpg'; }}
+                            alt="Dan Cox on stage at TEDx St. George"
+                            className="w-full aspect-video object-cover transform group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
                             <div className="w-20 h-20 bg-primary/90 rounded-full flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:scale-110 transition-transform">
                                 <Play className="w-8 h-8 text-white ml-1" fill="currentColor" />
                             </div>
+                        </div>
+                        <div className="absolute bottom-0 inset-x-0 px-5 py-3 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-semibold">
+                            Dan Cox at TEDx St. George
                         </div>
                     </div>
                 </motion.div>
@@ -87,10 +91,11 @@ export const Hero = () => {
                             className="w-full max-w-5xl aspect-video bg-black rounded-lg overflow-hidden shadow-2xl border border-white/10"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <video
-                                src="https://storage.googleapis.com/msgsndr/nSmi03CFhTx89dc3EbIf/media/6728624d975abe0af88e2074.mp4"
-                                controls
-                                autoPlay
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/VB2zKRbt3Bk?autoplay=1&rel=0"
+                                title="Dan Cox at TEDx St. George: Elevating Expertise"
+                                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                                allowFullScreen
                                 className="w-full h-full"
                             />
                         </div>
