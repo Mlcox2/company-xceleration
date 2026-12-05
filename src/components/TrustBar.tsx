@@ -25,7 +25,7 @@ export const TrustBar = () => {
             <div className="container mx-auto px-6">
             <div className="bg-white rounded-3xl border border-slate-200 shadow-md py-10 overflow-hidden">
             <div className="container mx-auto px-6 mb-8 text-center">
-                <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">
+                <p className="text-base md:text-lg font-bold text-navy uppercase tracking-widest">
                     Trusted by Leading Organizations
                 </p>
             </div>
