@@ -14,6 +14,7 @@ export const TrustBar = () => {
         { name: "Trauma Treatment & Counseling" },
         { name: "Joyful Home Care" },
         { name: "Hunger Center" },
+        { name: "Satori Behavioral Health" },
         { name: "HTS" },
     ];
 
