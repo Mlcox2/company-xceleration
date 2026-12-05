@@ -12,7 +12,6 @@ export const LEAD_SYSTEM_SPECIALISTS = [
     "Matthew Cox, MPA, HonD",
     "Dan Cox",
     "Kim Riggs",
-    "Dr. Michael Hatch",
 ] as const;
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -36,12 +35,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
         image: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/nSmi03CFhTx89dc3EbIf/media/670f4b4c2e9d94db5fcfeac1.webp",
         bio: "Kim Riggs is a seasoned expert in public and behavioral health, with over two decades dedicated to improving community well-being and supporting vulnerable populations. She has held leadership roles across Nevada, including managing the Nevada Recovery Friendly Workplace Initiative and overseeing state and federal funding programs for opioid response. Kim's commitment to service extends to her work with Medicaid services and child welfare, where she has developed policies and programs that make a real difference. Her career is marked by a deep dedication to enhancing service delivery and advocating for effective policies that support the underserved.",
         linkedin: "https://www.linkedin.com/in/kim-riggs-935baa3a4"
-    },
-    {
-        name: "Dr. Michael Hatch",
-        role: "Government Relations Specialist",
-        image: "/assets/images/michael-hatch.jpg",
-        bio: "Dr. Michael Hatch is a Las Vegas pastor, community convener and certified John Maxwell leadership trainer. He is Senior Pastor of Balm of Gilead Global Ministries and founder of City Wide Unity Prayer, which brings 137 local churches together in prayer. A founding member of the City of Las Vegas Mayor's Faith Initiative since 2012, he chairs its Strengthening the Family work group and founded The FatherHood Project Las Vegas. At Company Xceleration, he connects industries with the right elected officials and decision makers. He is also a board certified pastoral counselor."
     },
     {
         name: "Deepa Hasija MD",
