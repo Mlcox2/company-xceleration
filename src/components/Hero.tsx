@@ -10,7 +10,7 @@ export const Hero = () => {
     const closeVideo = () => setIsVideoModalOpen(false);
 
     return (
-        <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-background">
+        <section className="relative min-h-screen flex items-center pt-28 overflow-hidden bg-background">
             <div className="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
