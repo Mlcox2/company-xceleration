@@ -16,6 +16,11 @@ const QUOTES = [
     { q: "I feel my eyes have been opened more about embracing what my child's needs are and how I can assist and understand more fully. Thank you! P.S. I especially enjoyed the parent collaboration component.", a: 'Debra K.' },
     { q: 'Great job! Good luck with the foundation.', a: 'Melanie W.' },
     { q: "It was right on. Thank you for bringing the children's point of view into focus for those who do not naturally see it.", a: 'Jason H.' },
+    { q: 'Thank you. I learned that I am doing many things right, but still have years of work, love and hope ahead. Looking forward to the next one.', a: 'Sandy H.' },
+    { q: 'It was a really nice meeting, it help me a lot to understand my son disability. It gave me hope for my son education.', a: 'Karina C.' },
+    { q: 'It was very helpful and I feel that I am not alone.', a: 'Stella D.' },
+    { q: 'Nice presentation! Very therapeutic! Good ideas!', a: 'Ian M.' },
+    { q: 'It was just great!', a: 'Jose Luis G.' },
 ];
 
 export const CourageTour = () => (
