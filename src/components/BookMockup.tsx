@@ -7,6 +7,7 @@ interface BookMockupProps {
     alt?: string;
     /** Height as a multiple of width. Default 1.5 (6x9 trim). */
     ratio?: number;
+    shadow?: boolean;
 }
 
 /**
@@ -20,6 +21,7 @@ export const BookMockup = ({
     spine = "/assets/images/hidden-os-spine.jpg",
     alt = "The Hidden Operating System by Matthew and Daniel Cox",
     ratio = 1.5,
+    shadow = true,
 }: BookMockupProps) => (
     <div
         className={`relative w-[var(--w)] group ${sizeClass} ${className}`}
@@ -67,11 +69,11 @@ export const BookMockup = ({
                 style={{ transform: "translateZ(calc(var(--w) * -0.0417)) rotateY(180deg)", backfaceVisibility: "hidden" }}
             />
             {/* Floor shadow */}
-            <div
+            {shadow && <div
                 aria-hidden="true"
                 className="absolute left-[6%] right-[-4%] -bottom-6 h-6 rounded-[50%] bg-black/30 blur-xl"
                 style={{ transform: "translateZ(-40px)" }}
-            />
+            />}
         </div>
     </div>
 );

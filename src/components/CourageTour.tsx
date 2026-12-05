@@ -34,8 +34,8 @@ export const CourageTour = () => (
                             spine="/assets/images/courage-spine.jpg"
                             alt="The Courage to Learn Differently by Matthew Cox and Erica WalkingStick"
                             ratio={1.295}
-                            sizeClass="[--w:110px] md:[--w:132px]"
-                            className="shrink-0 mr-4 mb-4"
+                            sizeClass="[--w:84px] md:[--w:96px]"
+                            className="shrink-0 mr-2" shadow={false}
                         />
                         <p className="text-base text-text-secondary leading-relaxed">
                             Matthew wrote <em>The Courage to Learn Differently</em> with Erica WalkingStick. The copies we give to students come from it.
