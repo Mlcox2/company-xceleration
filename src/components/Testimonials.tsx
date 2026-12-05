@@ -70,7 +70,7 @@ export const Testimonials = () => {
                             </motion.div>
                         </AnimatePresence>
 
-                        <div className="flex justify-between absolute top-1/2 -translate-y-1/2 left-0 right-0 w-full px-2 md:-mx-16 pointer-events-none">
+                        <div className="hidden lg:flex justify-between absolute top-1/2 -translate-y-1/2 -left-8 -right-8 pointer-events-none">
                             <button
                                 onClick={handlePrev}
                                 className="pointer-events-auto p-3 rounded-full bg-white border border-slate-200 text-navy hover:bg-primary hover:border-primary hover:text-white transition-all shadow-lg transform hover:scale-110"
@@ -86,7 +86,14 @@ export const Testimonials = () => {
                         </div>
                     </div>
 
-                    <div className="flex justify-center gap-2 mt-8">
+                    <div className="flex justify-center items-center gap-2 mt-8">
+                        <button
+                            onClick={handlePrev}
+                            aria-label="Previous testimonial"
+                            className="lg:hidden mr-3 p-2 rounded-full bg-white border border-slate-200 text-navy shadow"
+                        >
+                            <ChevronLeft size={20} />
+                        </button>
                         {items.map((_, idx) => (
                             <button
                                 key={idx}
@@ -94,6 +101,13 @@ export const Testimonials = () => {
                                 className={`w-2 h-2 rounded-full transition-all ${idx === currentIndex ? 'bg-primary w-6' : 'bg-slate-300 hover:bg-slate-400'}`}
                             />
                         ))}
+                        <button
+                            onClick={handleNext}
+                            aria-label="Next testimonial"
+                            className="lg:hidden ml-3 p-2 rounded-full bg-white border border-slate-200 text-navy shadow"
+                        >
+                            <ChevronRight size={20} />
+                        </button>
                     </div>
                 </div>
             </div>
