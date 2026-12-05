@@ -2,7 +2,8 @@ import { motion } from 'framer-motion';
 import { Settings, Users, Mountain, ArrowRight } from 'lucide-react';
 
 export const Offers = () => {
-    const offers = [
+    // Add an `image` path (e.g. '/assets/images/offer-retreat.jpg') to any offer to swap its header for a photo.
+    const offers: { icon: typeof Settings; title: string; desc: string; href: string; cta: string; image?: string }[] = [
         {
             icon: Settings,
             title: 'Operating System Implementation',
@@ -42,19 +43,26 @@ export const Offers = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: idx * 0.1 }}
-                            className="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-primary/50 transition-colors group flex flex-col"
+                            className="rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-primary/50 transition-colors group flex flex-col overflow-hidden"
                         >
-                            <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                                <offer.icon className="w-7 h-7 text-accent" />
+                            {offer.image ? (
+                                <img src={offer.image} alt={offer.title} loading="lazy" className="w-full h-48 object-cover" />
+                            ) : (
+                                <div className="h-48 bg-gradient-to-br from-navy via-[#1d2b4d] to-primary/80 flex items-center justify-center relative overflow-hidden">
+                                    <offer.icon className="w-20 h-20 text-white/90 group-hover:scale-110 transition-transform duration-500" strokeWidth={1.25} />
+                                    <span className="absolute -bottom-6 -right-2 text-9xl font-bold font-heading text-white/5 select-none">0{idx + 1}</span>
+                                </div>
+                            )}
+                            <div className="p-8 flex flex-col flex-grow">
+                                <h3 className="text-xl font-bold mb-3 text-navy">{offer.title}</h3>
+                                <p className="text-text-secondary leading-relaxed mb-6 flex-grow">{offer.desc}</p>
+                                <a
+                                    href={offer.href}
+                                    className="inline-flex items-center text-primary hover:text-primary-dark transition-colors font-semibold"
+                                >
+                                    {offer.cta} <ArrowRight className="ml-2 w-4 h-4 text-accent" />
+                                </a>
                             </div>
-                            <h3 className="text-xl font-bold mb-3 text-navy">{offer.title}</h3>
-                            <p className="text-text-secondary leading-relaxed mb-6 flex-grow">{offer.desc}</p>
-                            <a
-                                href={offer.href}
-                                className="inline-flex items-center text-primary hover:text-primary-dark transition-colors font-semibold"
-                            >
-                                {offer.cta} <ArrowRight className="ml-2 w-4 h-4 text-accent" />
-                            </a>
                         </motion.div>
                     ))}
                 </div>

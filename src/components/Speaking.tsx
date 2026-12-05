@@ -11,6 +11,27 @@ const TOPICS = [
 export const Speaking = () => (
     <section id="speaking" className="py-24 bg-navy text-white">
         <div className="container mx-auto px-6">
+            <div className="grid sm:grid-cols-2 gap-6 max-w-6xl mx-auto mb-14">
+                {[
+                    { src: '/assets/images/speaker-matthew.jpg', name: 'Matthew Cox', alt: 'Matthew Cox on the TEDx St. George stage' },
+                    { src: '/assets/images/speaker-dan.jpg', name: 'Dan Cox', alt: 'Dan Cox speaking on the TEDx St. George stage' },
+                ].map((p, i) => (
+                    <motion.figure
+                        key={p.name}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: i * 0.1 }}
+                        className="relative rounded-2xl overflow-hidden border border-white/10 group"
+                    >
+                        <img src={p.src} alt={p.alt} loading="lazy" className="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <figcaption className="absolute inset-x-0 bottom-0 px-5 py-4 bg-gradient-to-t from-black/80 to-transparent">
+                            <span className="block font-bold text-lg">{p.name}</span>
+                            <span className="block text-sm text-white/70">TEDx St. George</span>
+                        </figcaption>
+                    </motion.figure>
+                ))}
+            </div>
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-stretch max-w-6xl mx-auto">
 
                 <motion.div
