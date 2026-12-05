@@ -4,6 +4,7 @@ import { Footer } from '../components/Footer';
 import { Button } from '../components/Button';
 import { BookOpen, MonitorPlay, ArrowRight, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { BookMockup } from '../components/BookMockup';
 
 export const ResourcesPage = () => {
     return (
@@ -34,12 +35,8 @@ export const ResourcesPage = () => {
                             viewport={{ once: true }}
                             className="bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col group hover:border-primary/30 transition-all shadow-sm"
                         >
-                            <div className="h-64 bg-gradient-to-br from-blue-900 to-slate-900 relative flex items-center justify-center p-8">
-                                <BookOpen className="text-white/20 w-32 h-32 absolute rotate-12" />
-                                <div className="z-10 text-center">
-                                    <h3 className="text-3xl font-bold text-white font-heading mb-2">The Hidden Operating System</h3>
-                                    <p className="text-white/80">by Matthew Cox</p>
-                                </div>
+                            <div className="h-96 bg-gradient-to-br from-blue-900 to-slate-900 relative flex items-center justify-center p-8">
+                                <BookMockup sizeClass="[--w:176px] md:[--w:192px]" />
                             </div>
                             <div className="p-8 flex flex-col flex-grow">
                                 <div className="flex items-center gap-2 text-primary uppercase tracking-wider text-sm font-bold mb-4">

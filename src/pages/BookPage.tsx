@@ -5,6 +5,7 @@ import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { Button } from '../components/Button';
 import { identifyContact } from '../lib/hubspot';
+import { BookMockup } from '../components/BookMockup';
 
 const AUDIENCES = [
     {
@@ -69,59 +70,7 @@ export const BookPage = () => {
                         >
                             <div className="relative">
                                 <div className="absolute -inset-6 bg-primary/10 rounded-3xl blur-3xl" />
-                                <div
-                                    className="relative [--w:256px] md:[--w:320px] w-[var(--w)] h-[calc(var(--w)*1.5)] group"
-                                    style={{ perspective: "1800px" }}
-                                >
-                                    <div
-                                        className="absolute inset-0 transition-transform duration-700 ease-out motion-reduce:transition-none [transform:rotateY(28deg)_rotateX(3deg)] group-hover:[transform:rotateY(12deg)_rotateX(1deg)]"
-                                        style={{ transformStyle: "preserve-3d" }}
-                                    >
-                                        {/* Front cover, unaltered artwork */}
-                                        <img
-                                            src="/assets/images/hidden-os-cover.jpg"
-                                            alt="The Hidden Operating System by Matthew and Dan Cox"
-                                            className="absolute inset-0 w-full h-full rounded-r-sm shadow-2xl"
-                                            style={{ transform: "translateZ(calc(var(--w) * 0.0417))", backfaceVisibility: "hidden" }}
-                                        />
-                                        {/* Spine, cut from the printer sleeve */}
-                                        <div
-                                            aria-hidden="true"
-                                            className="absolute top-0 left-0 h-full"
-                                            style={{
-                                                width: "calc(var(--w) * 0.0833)",
-                                                backgroundImage: "url(/assets/images/hidden-os-spine.jpg)",
-                                                backgroundSize: "100% 100%",
-                                                transform: "translateX(calc(var(--w) * -0.0417)) rotateY(-90deg)",
-                                                backfaceVisibility: "hidden",
-                                            }}
-                                        />
-                                        {/* Page block */}
-                                        <div
-                                            aria-hidden="true"
-                                            className="absolute top-0 h-full"
-                                            style={{
-                                                left: "calc(var(--w) * 0.9167)",
-                                                width: "calc(var(--w) * 0.0833)",
-                                                background: "repeating-linear-gradient(to right, #f6f1e7 0 2px, #e4dccb 2px 3px)",
-                                                transform: "translateX(calc(var(--w) * 0.0417)) rotateY(90deg)",
-                                                backfaceVisibility: "hidden",
-                                            }}
-                                        />
-                                        {/* Back cover */}
-                                        <div
-                                            aria-hidden="true"
-                                            className="absolute inset-0 bg-[#0b1f3a]"
-                                            style={{ transform: "translateZ(calc(var(--w) * -0.0417)) rotateY(180deg)", backfaceVisibility: "hidden" }}
-                                        />
-                                        {/* Floor shadow */}
-                                        <div
-                                            aria-hidden="true"
-                                            className="absolute left-[6%] right-[-4%] -bottom-6 h-6 rounded-[50%] bg-black/30 blur-xl"
-                                            style={{ transform: "translateZ(-40px)" }}
-                                        />
-                                    </div>
-                                </div>
+                                <BookMockup />
                             </div>
                         </motion.div>
 

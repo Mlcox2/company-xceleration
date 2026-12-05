@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Button } from './Button';
 import { ArrowRight } from 'lucide-react';
+import { BookMockup } from './BookMockup';
 
 export const Book = () => {
     return (
@@ -16,15 +17,7 @@ export const Book = () => {
                     >
                         <div className="relative">
                             <div className="absolute -inset-6 bg-primary/10 rounded-3xl blur-3xl" />
-                            <div className="relative w-64 md:w-72 aspect-[2/3] rounded-r-xl rounded-l-md bg-gradient-to-br from-primary-dark via-primary to-navy border border-slate-200 shadow-2xl flex flex-col justify-between p-8">
-                                <div className="text-blue-100 text-xs font-bold tracking-[0.25em] uppercase">Coming Soon</div>
-                                <div>
-                                    <div className="text-white font-heading font-bold text-3xl leading-tight mb-3">The Hidden Operating System</div>
-                                    <div className="text-blue-100/80 text-sm leading-relaxed">Why human behavior, not software, runs your company</div>
-                                </div>
-                                <div className="text-blue-50 text-sm font-semibold tracking-wide">Matthew Cox &amp; Dan Cox</div>
-                                <div className="absolute left-0 top-0 bottom-0 w-2 bg-white/10 rounded-l-md" />
-                            </div>
+                            <BookMockup sizeClass="[--w:240px] md:[--w:288px]" />
                         </div>
                     </motion.div>
 
