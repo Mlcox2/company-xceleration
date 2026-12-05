@@ -9,8 +9,9 @@ const TOPICS = [
 ];
 
 export const Speaking = () => (
-    <section id="speaking" className="py-24 bg-navy text-white">
+    <section id="speaking" className="py-12 md:py-16 bg-background">
         <div className="container mx-auto px-6">
+            <div className="bg-navy text-white rounded-3xl px-6 md:px-12 py-14 md:py-20">
             <div className="grid sm:grid-cols-2 gap-6 max-w-6xl mx-auto mb-14">
                 {[
                     { src: '/assets/images/speaker-matthew.jpg', name: 'Matthew Cox', alt: 'Matthew Cox on the TEDx St. George stage' },
@@ -85,6 +86,7 @@ export const Speaking = () => (
                     </p>
                 </motion.div>
 
+            </div>
             </div>
         </div>
     </section>
