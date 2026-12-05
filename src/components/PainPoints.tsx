@@ -5,23 +5,23 @@ export const PainPoints = () => {
     const pains = [
         {
             icon: Clock,
-            title: "Every decision still rolls up to you",
-            desc: "Founder dependency slowing down progress."
+            title: "Leadership is clear. Everyone else is guessing.",
+            desc: "The plan makes sense in the meeting and gets lost before Monday morning."
         },
         {
             icon: AlertCircle,
-            title: "Meetings lack clarity, accountability, or follow-through",
-            desc: "Lack of structured communication and ownership."
+            title: "Managers are caught in the crossfire.",
+            desc: "Pressure comes down from above and confusion comes up from below, and they absorb all of it."
         },
         {
             icon: Zap,
-            title: "Your team means well—but progress feels slow and scattered",
-            desc: "Inconsistent alignment across the organization."
+            title: "Everyone nods, and nothing changes.",
+            desc: "Agreement in the room, the old habits two weeks later."
         },
         {
             icon: Target,
-            title: "You’re in growth mode, but scaling feels heavier than it should",
-            desc: "Systems aren't prepared for sustainable expansion."
+            title: "Scaling feels heavier than it should.",
+            desc: "Growth exposes every gap in your people and your systems at once."
         }
     ];
 
@@ -29,8 +29,8 @@ export const PainPoints = () => {
         <section className="py-24 bg-navy relative overflow-hidden">
             <div className="container mx-auto px-6">
                 <div className="max-w-3xl mx-auto text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold mb-6 font-heading text-white">Still doing too much in your business?</h2>
-                    <p className="text-xl text-slate-300">It’s not a work ethic problem. It’s a structure problem.</p>
+                    <h2 className="text-3xl md:text-5xl font-bold mb-6 font-heading text-white">The plan looks great in the boardroom. Then it hits the floor.</h2>
+                    <p className="text-xl text-slate-300">It’s not a work ethic problem. It’s what happens to people when a system rolls out.</p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-8">

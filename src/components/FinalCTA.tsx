@@ -19,15 +19,15 @@ export const FinalCTA = () => {
                         See what your business really runs on.
                     </h2>
                     <p className="text-xl text-slate-300 mb-10 leading-relaxed">
-                        Book a free discovery call, or start with the free assessment and get your results in minutes.
+                        Start with the free assessment and get your results in minutes, or book a free discovery call.
                     </p>
                     <div className="flex flex-wrap gap-4 justify-center">
-                        <Button size="lg" className="group" onClick={() => window.location.href = '/booking'}>
-                            Book A Free Discovery Call
+                        <Button size="lg" className="group" onClick={() => window.location.href = '/assessment'}>
+                            Take Free Assessment
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Button>
-                        <Button variant="inverse" size="lg" onClick={() => window.location.href = '/assessment'}>
-                            Take Free Assessment
+                        <Button variant="inverse" size="lg" onClick={() => window.location.href = '/booking'}>
+                            Book A Free Discovery Call
                         </Button>
                     </div>
                 </motion.div>

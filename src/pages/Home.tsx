@@ -18,11 +18,11 @@ export const Home = () => {
 				<Hero />
 				<TrustBar />
 				<PainPoints />
+				<Team leadsOnly />
 				<Solution />
 				<Book />
 				<Offers />
 				<Testimonials />
-				<Team />
 				<FinalCTA />
 			</main>
 			<Footer />

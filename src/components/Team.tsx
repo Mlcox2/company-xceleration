@@ -33,7 +33,7 @@ export const TeamMember = ({ name, role, image, delay, bio, shortBio, linkedin }
     </motion.div>
 );
 
-export const Team = () => {
+export const Team = ({ leadsOnly = false }: { leadsOnly?: boolean }) => {
     return (
         <section id="team" className="py-24 bg-background">
             <div className="container mx-auto px-6">
@@ -55,20 +55,30 @@ export const Team = () => {
                     ))}
                 </div>
 
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold mb-6 font-heading text-navy">Meet Our Scaling Partners</h2>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto justify-items-center">
-                    {scalingPartners.map((member, index) => (
-                        <div key={member.name} className="w-full">
-                            <TeamMember
-                                {...member}
-                                delay={0.1 * (index + 1)}
-                            />
+                {leadsOnly ? (
+                    <div className="text-center -mt-8">
+                        <a href="/team" className="inline-flex items-center font-semibold text-primary hover:text-primary-dark">
+                            Meet the full team and our scaling partners
+                        </a>
+                    </div>
+                ) : (
+                    <>
+                        <div className="text-center mb-16">
+                            <h2 className="text-3xl md:text-5xl font-bold mb-6 font-heading text-navy">Meet Our Scaling Partners</h2>
                         </div>
-                    ))}
-                </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto justify-items-center">
+                            {scalingPartners.map((member, index) => (
+                                <div key={member.name} className="w-full">
+                                    <TeamMember
+                                        {...member}
+                                        delay={0.1 * (index + 1)}
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    </>
+                )}
             </div>
         </section>
     );

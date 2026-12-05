@@ -23,7 +23,7 @@ export const Footer = () => {
                             <a href="/assessment" className="hover:text-white transition-colors">Take Free Assessment</a>
                             <a href="/booking" className="hover:text-white transition-colors">Schedule Appointment</a>
                             <div className="h-px bg-white/10 my-1" />
-                            <p className="font-bold text-white text-xs uppercase tracking-wider mb-1">Our Programs</p>
+                            <p className="font-bold text-white text-xs uppercase tracking-wider mb-1">Elevate Programs</p>
                             <a href="/elevate#foundation" className="hover:text-white transition-colors">Foundation Tier</a>
                             <a href="/elevate#growth" className="hover:text-white transition-colors">Growth System</a>
                             <a href="/elevate#systems" className="hover:text-white transition-colors">Strategic System</a>
@@ -44,7 +44,7 @@ export const Footer = () => {
                 </div>
 
                 <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-300">
-                    <p>Copyrights 2025 | Company Xceleration™</p>
+                    <p>Copyright {new Date().getFullYear()} | Company Xceleration™</p>
                     <div className="flex gap-6">
                         <a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a>
                         <a href="#" className="hover:text-white transition-colors">Terms of Service</a>

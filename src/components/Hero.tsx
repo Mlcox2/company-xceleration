@@ -26,22 +26,25 @@ export const Hero = () => {
                     </h1>
 
                     <p className="text-xl text-text-secondary mb-8 leading-relaxed max-w-lg font-body">
-                        Led by coaches who’ve built and scaled real companies, Company Xceleration helps growth-minded founders eliminate chaos, align their team, and finally lead with clarity. Free 30-minute consult. No pressure. Just clarity.
+                        Led by operators who’ve built, scaled and sold real companies, Company Xceleration helps leaders make any operating system hold, from the boardroom to the floor. Free 30-minute consult. No pressure. Just clarity.
                     </p>
 
                     <div className="flex flex-wrap gap-4">
-                        <Button size="lg" className="group" onClick={() => window.location.href = '/booking'}>
-                            Book A Free Discovery Call
+                        <Button size="lg" className="group" onClick={() => window.location.href = '/assessment'}>
+                            Take Free Assessment
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Button>
-                        <Button variant="secondary" size="lg" onClick={() => window.location.href = '/assessment'}>
-                            Take Free Assessment
+                        <Button variant="secondary" size="lg" onClick={() => window.location.href = '/booking'}>
+                            Book A Free Discovery Call
                         </Button>
                     </div>
 
-                    <div className="mt-12 flex items-center gap-4 text-sm text-text-secondary">
-                        {/* Trust indicators could go here */}
-                    </div>
+                    <figure className="mt-10 max-w-md border-l-4 border-accent pl-4">
+                        <blockquote className="text-text-secondary italic">
+                            &ldquo;We went from meeting around 15-20% of our total quarterly goals to over 80%.&rdquo;
+                        </blockquote>
+                        <figcaption className="text-sm font-semibold text-navy mt-1">Annika R, NAMI Southern Nevada</figcaption>
+                    </figure>
                 </motion.div>
 
                 <motion.div
@@ -54,9 +57,8 @@ export const Hero = () => {
                     <div className="absolute -inset-4 bg-primary/20 rounded-2xl blur-3xl group-hover:bg-primary/30 transition-colors" />
                     <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
                         <img
-                            src="https://i.ytimg.com/vi/VB2zKRbt3Bk/maxresdefault.jpg"
-                            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://i.ytimg.com/vi/VB2zKRbt3Bk/hqdefault.jpg'; }}
-                            alt="Dan Cox on stage at TEDx St. George"
+                            src="/assets/images/tedx-stage.jpg"
+                            alt="Dan Cox at the TEDx St. George stage"
                             className="w-full aspect-video object-cover transform group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
