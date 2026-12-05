@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Play } from 'lucide-react';
 import { BookMockup } from './BookMockup';
 
 const STEPS = [
@@ -25,7 +27,9 @@ const QUOTES = [
     { q: 'Nice presentation! Very therapeutic! Good ideas!', a: 'Ian M.' },
 ];
 
-export const CourageTour = () => (
+export const CourageTour = () => {
+    const [playing, setPlaying] = useState(false);
+    return (
     <section id="courage-tour" className="py-24 bg-white border-y border-slate-200">
         <div className="container mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-6xl mx-auto">
@@ -75,12 +79,35 @@ export const CourageTour = () => (
                     transition={{ delay: 0.1 }}
                     className="rounded-3xl overflow-hidden shadow-xl border border-slate-200"
                 >
-                    <img
-                        src="/assets/images/speaker-matthew.jpg"
-                        alt="Matthew Cox on the TEDx St. George stage"
-                        loading="lazy"
-                        className="w-full aspect-[4/3] object-cover"
-                    />
+                    {playing ? (
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/o7q4RdmEbSU?autoplay=1&rel=0"
+                            title="Matthew Cox TEDx talk"
+                            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                            allowFullScreen
+                            className="w-full aspect-video bg-black"
+                        />
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={() => setPlaying(true)}
+                            aria-label="Play Matthew Cox's TEDx talk"
+                            className="group relative block w-full aspect-video"
+                        >
+                            <img
+                                src="/assets/images/speaker-matthew.jpg"
+                                alt="Matthew Cox on the TEDx St. George stage"
+                                loading="lazy"
+                                className="w-full h-full object-cover object-[50%_28%]"
+                            />
+                            <span className="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors" />
+                            <span className="absolute inset-0 flex items-center justify-center">
+                                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/95 text-primary shadow-xl group-hover:scale-105 transition-transform">
+                                    <Play size={34} fill="currentColor" className="ml-1" />
+                                </span>
+                            </span>
+                        </button>
+                    )}
                 </motion.figure>
             </div>
 
@@ -104,3 +131,4 @@ export const CourageTour = () => (
         </div>
     </section>
 );
+};
