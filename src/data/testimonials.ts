@@ -41,7 +41,8 @@ export const TESTIMONIALS: Testimonial[] = [
     {
         id: "trent-c",
         quote: "Matthew Cox has a calm demeanor, yet is fiercely intent on creating value for his clients. Matthew has a 'must see' TEDx Talk and really shows his passion for alternative learning... I only surround myself with winners, and Matthew Cox is one of those folks!",
-        author: "Trent C."
+        author: "Trent C.",
+        featured: true
     },
     {
         id: "kyle-dunlap",
@@ -64,5 +65,39 @@ export const TESTIMONIALS: Testimonial[] = [
         quote: "My coaches, Matthew and Daniel, were compassionate, consistent, communicative, and professionally direct with their recommendations. I look forward to expanding our relationship with them as my hospital leadership team in Texas continues to grow.",
         author: "Kyle D",
         role: "Hospital Leadership"
-    }
+    },
+    {
+        id: "francisca-s",
+        quote: "Matthew is exceptional at bringing practical solutions and order to organizational teams. Right seat, right fit helped us see things in a new perspective. We have developed a stronger team founded on trust and resiliency; and are achieving more!",
+        author: "Francisca S.",
+        role: "Sr. Manager of Facilities",
+        featured: true
+    },
+    {
+        id: "ashley-b",
+        quote: "I've been led and mentored by Matt for over a decade. His coaching style is transformational. He genuinely wants to help professionals perform at their highest potential.",
+        author: "Ashley B., MHA",
+        role: "Healthcare Operations Leader",
+        featured: true
+    },
+    {
+        id: "adriana-r",
+        quote: "It was a privilege to witness his remarkable oratory skills when he delivered the keynote at our Youth Ambassador Summit. I wholeheartedly endorse Matthew for both corporate and academic speaking and training engagements.",
+        author: "Adriana R.",
+        role: "Author, Publisher, Forbes Coaches Council",
+        featured: true
+    },
+    {
+        id: "stacie-wr",
+        quote: "Matt is a phenomenal coach!",
+        author: "Stacie W.",
+        role: "Business Development Officer",
+        company: "UMC Hospital of Southern Nevada"
+    },
+    {
+        id: "carlos-s",
+        quote: "Matthew is an incredible speaker and human being. I highly recommend Matthew for your next corporate or private event.",
+        author: "Carlos S.",
+        role: "Keynote Speaker and Author"
+    },
 ];
