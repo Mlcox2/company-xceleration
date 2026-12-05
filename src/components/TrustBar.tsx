@@ -11,7 +11,7 @@ export const TrustBar = () => {
         { src: "/assets/logos/logo-4.jpg" },
         { name: "Brightside Sober Living" },
         { name: "Pathfinder Signs & Marketing" },
-        { name: "Trauma Informed Care" },
+        { name: "Trauma Treatment & Counseling" },
         { name: "Joyful Home Care" },
         { name: "HTS" },
     ];
