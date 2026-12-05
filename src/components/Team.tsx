@@ -11,9 +11,9 @@ export const TeamMember = ({ name, role, image, delay, bio, shortBio, linkedin }
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay }}
-        className="group relative max-w-sm mx-auto bg-white border border-slate-200 shadow-sm rounded-2xl p-6"
+        className="group relative max-w-sm mx-auto h-full bg-white border border-slate-200 shadow-sm rounded-2xl p-5"
     >
-        <div className="relative overflow-hidden rounded-2xl aspect-[3/4] mb-6 border border-slate-200">
+        <div className="relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 border border-slate-200">
             <img src={image} alt={name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                 <div className="flex gap-4">
@@ -25,8 +25,8 @@ export const TeamMember = ({ name, role, image, delay, bio, shortBio, linkedin }
                 </div>
             </div>
         </div>
-        <h3 className="text-2xl font-bold mb-1 text-navy text-center font-heading">{name}</h3>
-        <p className="text-primary font-medium text-center mb-2">{role}</p>
+        <h3 className="text-xl font-bold mb-1 text-navy text-center font-heading">{name}</h3>
+        <p className="text-primary font-medium text-sm text-center mb-2">{role}</p>
         <p className="text-text-secondary text-sm text-center leading-relaxed line-clamp-4">
             {shortBio || bio}
         </p>
@@ -46,7 +46,7 @@ export const Team = ({ leadsOnly = false }: { leadsOnly?: boolean }) => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto justify-items-center mb-20">
                     {leadSystemSpecialists.map((member, index) => (
-                        <div key={member.name} className="w-full">
+                        <div key={member.name} className="w-full h-full">
                             <TeamMember
                                 {...member}
                                 delay={0.1 * (index + 1)}
@@ -69,7 +69,7 @@ export const Team = ({ leadsOnly = false }: { leadsOnly?: boolean }) => {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto justify-items-center">
                             {scalingPartners.map((member, index) => (
-                                <div key={member.name} className="w-full">
+                                <div key={member.name} className="w-full h-full">
                                     <TeamMember
                                         {...member}
                                         delay={0.1 * (index + 1)}
