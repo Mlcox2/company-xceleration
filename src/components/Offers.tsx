@@ -26,6 +26,7 @@ export const Offers = () => {
             desc: 'Three days at a Utah lakehouse with your leadership team. You leave with your annual plan, your seats and your meeting rhythm built, not a binder that sits on a shelf.',
             href: '/booking',
             cta: 'Learn More',
+            image: '/assets/images/offer-retreat.jpg',
         },
     ];
 
