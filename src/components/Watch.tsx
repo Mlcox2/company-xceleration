@@ -3,12 +3,11 @@ import { motion } from 'framer-motion';
 import { Play, Headphones } from 'lucide-react';
 
 const VIDEOS = [
-    { id: 'silence', title: "Silence Doesn't Mean Agreement", sub: 'Building a safe space' },
-    { id: 'trust', title: 'Lead with Trust', sub: 'Safe spaces for honest dialogue' },
-    { id: 'feedback', title: 'Asking for Feedback', sub: 'A sign of a strong leader' },
+    { id: 'communication', title: 'Communication', sub: 'Matthew Cox', ratio: 'aspect-[4/3]', className: 'sm:flex-1' },
+    { id: 'silence', title: "Silence Doesn't Mean Agreement", sub: 'Dan Cox', ratio: 'aspect-[9/16]', className: 'sm:w-64 sm:shrink-0' },
 ];
 
-const VideoCard = ({ id, title, sub, delay }: { id: string; title: string; sub: string; delay: number }) => {
+const VideoCard = ({ id, title, sub, ratio, className, delay }: { id: string; title: string; sub: string; ratio: string; className: string; delay: number }) => {
     const [playing, setPlaying] = useState(false);
     return (
         <motion.div
@@ -16,9 +15,9 @@ const VideoCard = ({ id, title, sub, delay }: { id: string; title: string; sub: 
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay }}
-            className="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm"
+            className={`rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm ${className}`}
         >
-            <div className="relative aspect-[9/16] bg-black">
+            <div className={`relative ${ratio} bg-black`}>
                 {playing ? (
                     <video
                         src={`/assets/media/${id}.mp4`}
@@ -61,7 +60,7 @@ export const Watch = () => (
                 <p className="text-xl text-text-secondary">Short, plain talks on what keeps a team honest and a system working.</p>
             </div>
 
-            <div className="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-6 max-w-4xl mx-auto">
                 {VIDEOS.map((v, i) => (
                     <VideoCard key={v.id} {...v} delay={i * 0.1} />
                 ))}
