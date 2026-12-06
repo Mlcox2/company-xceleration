@@ -14,6 +14,7 @@ export const LEAD_SYSTEM_SPECIALISTS = [
     "Kim Riggs",
     "Dr. Michael Hatch",
     "Tara Elwess",
+    "Francisco Servin",
 ] as const;
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -49,6 +50,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
         role: "Fractional COO Specialist",
         image: "/assets/images/tara-elwess.jpg",
         bio: "Tara Elwess is a Fractional COO who keeps the operations side of a business running cleanly. With over 10 years of experience, including her work as a Controller, she specializes in financial reporting, GAAP compliance, cash flow management and process improvement. She has streamlined accounting processes, reduced costs, built better billing and payroll systems, and led multi-state compliance efforts across diverse industries. Tara holds a Lean Six Sigma Green Belt and is passionate about building efficient systems that support long-term business success."
+    },
+    {
+        name: "Francisco Servin",
+        role: "Chief AI Officer Specialist",
+        image: "/assets/images/francisco-servin.jpg",
+        bio: "Francisco Servin is the founder of Wulfmind Elite Business Systems and leads the systems side of Company Xceleration's work. He designs agentic automations that triage inquiries, run multi-step follow-up, and move data between a practice's phone, CRM, scheduling and billing systems, with a human approval step before anything goes out under a client's name. The goal is simple: the routine work gets done on time, every time, and the team stays focused on the people in front of them.\n\nFrancisco's path to this work started in medicine. He set out to become a physician, earned his degree in cellular biology from UNLV, and became a lead research technician at UNLV's Nevada Institute of Personalized Medicine. There he worked in Linux and Python on whole-genome sequencing analysis, and he co-authored a peer-reviewed paper in Scientific Reports in 2019.\n\nBusiness was always part of his life too. He grew up inside his family's tax and accounting firm, Servicios Servin, giving him more than 20 years of first-hand experience with how small businesses actually run: the paperwork, the follow-up, and the owner who ends up in every decision. He eventually chose business over medical school, and he is now completing MIT's Applied Agentic AI for Organizational Transformation program.\n\nToday he builds automations for restaurants, professional firms and, above all, medical practices, where his scientific training and first-hand understanding of how clinics operate let him speak the language of both the front desk and the physician."
     },
     {
         name: "Deepa Hasija MD",
