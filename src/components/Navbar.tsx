@@ -16,10 +16,13 @@ export const Navbar = () => {
     }, []);
 
     const resourceLinks = [
-        { name: 'Free Resources', href: '/resources' },
-        { name: 'The Book', href: '/book' },
-        { name: 'Free Self-Audit', href: '/assessment' },
+        { name: 'Courses', href: '/courses' },
+        { name: 'Masterminds', href: '/masterminds' },
         { name: 'Coaching', href: '/elevate' },
+        { name: 'Retreats', href: '/retreats' },
+        { name: 'Free Resources', href: '/resources' },
+        { name: 'Affiliates', href: '/affiliates' },
+        { name: 'Blog', href: '/blog' },
     ];
 
     const navLinks: { name: string; href: string; children?: { name: string; href: string }[] }[] = [

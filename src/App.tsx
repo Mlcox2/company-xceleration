@@ -10,6 +10,8 @@ import { TestimonialsPage } from './pages/TestimonialsPage';
 import { TeamPage } from './pages/TeamPage';
 import { SpeakersPage } from './pages/SpeakersPage';
 import { ResourcesPage } from './pages/ResourcesPage';
+import { ComingSoonPage } from './pages/ComingSoonPage';
+import { RetreatsPage } from './pages/RetreatsPage';
 import { FAQPage } from './pages/FAQPage';
 import { BookPage } from './pages/BookPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -45,6 +47,11 @@ function App() {
                     <Route path="/team" element={<TeamPage />} />
                     <Route path="/speakers" element={<SpeakersPage />} />
                     <Route path="/resources" element={<ResourcesPage />} />
+                    <Route path="/retreats" element={<RetreatsPage />} />
+                    <Route path="/courses" element={<ComingSoonPage title="Courses" blurb="Practical courses for leaders and teams. Join the list and we'll tell you the moment the first one opens." cta="Notify me" />} />
+                    <Route path="/masterminds" element={<ComingSoonPage title="Masterminds" blurb="Small groups of leaders working on real problems together. Join the list to hear first." cta="Notify me" />} />
+                    <Route path="/affiliates" element={<ComingSoonPage title="Affiliates" blurb="Partner with Company Xceleration and share what works. Join the list and we'll send you the details." cta="Tell me more" />} />
+                    <Route path="/blog" element={<ComingSoonPage title="Blog" blurb="Short, practical posts on leading people through change. Join the list and we'll email you when the first one lands." cta="Notify me" />} />
                     <Route path="/faq" element={<FAQPage />} />
                     <Route path="/book" element={<BookPage />} />
                     <Route path="/privacy" element={<PrivacyPage />} />
