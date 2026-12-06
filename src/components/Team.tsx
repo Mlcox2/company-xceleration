@@ -14,7 +14,11 @@ export const TeamMember = ({ name, role, image, delay, bio, shortBio, linkedin }
         className="group relative max-w-sm mx-auto h-full bg-white border border-slate-200 shadow-sm rounded-2xl p-5"
     >
         <div className="relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 border border-slate-200">
-            <img src={image} alt={name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105" />
+            {image ? (
+                <img src={image} alt={name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105" />
+            ) : (
+                <div className="w-full h-full bg-navy flex items-center justify-center text-white/90 font-heading text-6xl font-bold">{name.split(',')[0].replace(/^Dr\.\s*/, '').split(' ').map((w) => w[0]).slice(0, 2).join('')}</div>
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                 <div className="flex gap-4">
                     {linkedin && (

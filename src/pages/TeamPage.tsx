@@ -9,6 +9,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 const leads = TEAM_MEMBERS.filter((m) => LEAD_SYSTEM_SPECIALISTS.includes(m.name as typeof LEAD_SYSTEM_SPECIALISTS[number]));
 const partners = TEAM_MEMBERS.filter((m) => !LEAD_SYSTEM_SPECIALISTS.includes(m.name as typeof LEAD_SYSTEM_SPECIALISTS[number]));
 
+const initials = (n: string) => n.split(',')[0].replace(/^Dr\.\s*/,'').split(' ').map(w => w[0]).slice(0,2).join('');
+
 const PersonCard = ({ member, onOpen, index }: { member: TeamMember; onOpen: (m: TeamMember) => void; index: number }) => (
     <motion.button
         type="button"
@@ -20,12 +22,16 @@ const PersonCard = ({ member, onOpen, index }: { member: TeamMember; onOpen: (m:
         className="group w-full h-full text-left bg-white border border-slate-200 shadow-sm rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition-all"
     >
         <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-slate-200 mb-5 bg-slate-100">
-            <img
-                src={member.image}
-                alt={member.name}
-                loading="lazy"
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-            />
+            {member.image ? (
+                <img
+                    src={member.image}
+                    alt={member.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                />
+            ) : (
+                <div className="w-full h-full bg-navy flex items-center justify-center text-white/90 font-heading text-5xl font-bold">{initials(member.name)}</div>
+            )}
         </div>
         <h3 className="text-xl font-bold text-navy font-heading leading-snug">{member.name}</h3>
         <p className="text-primary font-medium text-sm mt-1 mb-3">{member.role}</p>
@@ -66,7 +72,11 @@ const BioModal = ({ member, onClose }: { member: TeamMember; onClose: () => void
                 </button>
                 <div className="flex flex-col sm:flex-row gap-6 md:gap-8">
                     <div className="sm:w-1/3 shrink-0">
-                        <img src={member.image} alt={member.name} className="w-full max-w-[220px] sm:max-w-none mx-auto aspect-[4/5] object-cover rounded-xl border border-slate-200" />
+                        {member.image ? (
+                            <img src={member.image} alt={member.name} className="w-full max-w-[220px] sm:max-w-none mx-auto aspect-[4/5] object-cover rounded-xl border border-slate-200" />
+                        ) : (
+                            <div className="w-full max-w-[220px] sm:max-w-none mx-auto aspect-[4/5] rounded-xl bg-navy flex items-center justify-center text-white/90 font-heading text-6xl font-bold">{initials(member.name)}</div>
+                        )}
                     </div>
                     <div className="sm:w-2/3">
                         <h2 className="text-2xl md:text-3xl font-bold text-navy font-heading pr-8">{member.name}</h2>
