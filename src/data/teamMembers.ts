@@ -83,7 +83,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     {
         name: "Bill Teel, MS, PSDS",
         role: "Executive Coaching Specialist | Adaptability System",
-        image: "",
+        image: "/assets/images/bill-teel.jpg",
         bio: "At Company Xceleration, Bill is the executive coaching specialist who brings the Adaptability System to client leaders.\n\nBill Teel retired from the Las Vegas Metropolitan Police Department in 2022 as a Captain after more than 24 years in jail operations, training, inmate programs, reentry, and oversight of medical and behavioral health services.\n\nHe holds a business management degree and a Master's in leadership from Grand Canyon University. Today he runs GROWLER Consulting, which works with the National Commission on Correctional Health Care and jail-industry businesses to promote best practices in correctional institutions."
     }
 ];
