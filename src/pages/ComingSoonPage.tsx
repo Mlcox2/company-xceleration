@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { Button } from '../components/Button';
 import { identifyContact } from '../lib/hubspot';
 
@@ -25,6 +26,7 @@ export const ComingSoonPage = ({ title, blurb, cta }: { title: string; blurb: st
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo path={`/${title.toLowerCase()}`} title={`${title} | Company Xceleration`} description={blurb} />
             <Navbar />
             <main className="pt-36 pb-24">
                 <section className="container mx-auto px-6 max-w-xl text-center">

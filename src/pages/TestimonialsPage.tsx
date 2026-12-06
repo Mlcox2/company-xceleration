@@ -1,6 +1,7 @@
 
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { PainPoints } from '../components/PainPoints';
 import { TESTIMONIALS } from '../data/testimonials';
 import { Quote, Star } from 'lucide-react';
@@ -9,6 +10,7 @@ import { motion } from 'framer-motion';
 export const TestimonialsPage = () => {
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo path="/testimonials" title="Client Results | Company Xceleration" description="What leaders say after working with Company Xceleration on systems, accountability and team alignment." />
             <Navbar />
 
             <main className="pt-32">

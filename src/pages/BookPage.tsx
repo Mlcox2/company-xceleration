@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Briefcase, Users, Compass, CheckCircle2 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { Button } from '../components/Button';
 import { identifyContact } from '../lib/hubspot';
 import { BookMockup } from '../components/BookMockup';
@@ -57,6 +58,7 @@ export const BookPage = () => {
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo path="/book" title="The Hidden Operating System | Book by Matthew and Dan Cox" description="Register early for The Hidden Operating System by Matthew and Dan Cox, on the invisible patterns that decide whether a team holds together." />
             <Navbar />
 
             <main className="pt-32">

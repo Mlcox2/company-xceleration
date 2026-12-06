@@ -1,5 +1,6 @@
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { Button } from '../components/Button';
 import { ArrowRight, ClipboardCheck, BookOpen } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -40,6 +41,7 @@ const TileCard = ({ t, i }: { t: Tile; i: number }) => (
 export const ResourcesPage = () => {
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo path="/resources" title="Free Resources | Company Xceleration" description="Free leadership resources: the Simply Messy podcast, a webinar on building a business that runs without you, and a leadership self-audit." />
             <Navbar />
 
             <main className="pt-32">

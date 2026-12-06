@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo, faqJsonLd } from '../components/Seo';
+import { QA } from '../components/QA';
+import { SPEAKER_QA } from '../data/seoFaqs';
 import { CourageTour } from '../components/CourageTour';
 import { TEAM_MEMBERS } from '../data/teamMembers';
 import { Button } from '../components/Button';
@@ -193,6 +196,27 @@ export const SpeakersPage = () => {
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo
+                path="/speakers"
+                title="Book a Keynote Speaker | Matthew and Dan Cox, TEDx Speakers"
+                description="Book TEDx speakers Matthew Cox, Dan Cox, Kim Riggs or Dr. Michael Hatch for keynotes, workshops and conferences on building organizations that hold together."
+                jsonLd={[faqJsonLd(SPEAKER_QA), {
+                    '@context': 'https://schema.org',
+                    '@type': 'Person',
+                    name: 'Matthew Cox',
+                    jobTitle: 'Founder, Company Xceleration; TEDx speaker',
+                    url: 'https://www.xcel.team/speakers',
+                    sameAs: ['https://www.linkedin.com/in/matthewlelandcox'],
+                    worksFor: { '@type': 'Organization', name: 'Company Xceleration', url: 'https://www.xcel.team' },
+                }, {
+                    '@context': 'https://schema.org',
+                    '@type': 'Person',
+                    name: 'Dan Cox',
+                    jobTitle: 'Co-founder, Company Xceleration; TEDx speaker',
+                    url: 'https://www.xcel.team/speakers',
+                    worksFor: { '@type': 'Organization', name: 'Company Xceleration', url: 'https://www.xcel.team' },
+                }]}
+            />
             <Navbar />
 
             <main>
@@ -333,6 +357,7 @@ export const SpeakersPage = () => {
                 </section>
 
                 <CourageTour />
+                <QA title="Booking a speaker: common questions" items={SPEAKER_QA} />
 
                 <section id="book" className="bg-navy text-white py-20 scroll-mt-20">
                     <div className="container mx-auto px-6 max-w-5xl grid lg:grid-cols-2 gap-12">

@@ -13,10 +13,12 @@ import { Testimonials } from '../components/Testimonials';
 import { Team } from '../components/Team';
 import { FinalCTA } from '../components/FinalCTA';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 
 export const Home = () => {
 	return (
 		<div className="bg-background min-h-screen text-text-primary selection:bg-primary/30">
+			<Seo path="/" title="Company Xceleration | Build a Business That Runs" description="Leadership and operating systems consulting from brothers Matthew and Dan Cox. Build a business that runs without you. Free 30-minute discovery call." />
 			<Navbar />
 			<main>
 				<Hero />

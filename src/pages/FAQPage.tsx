@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { FAQS } from '../data/faqs';
+import { Seo, faqJsonLd } from '../components/Seo';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 
@@ -11,6 +12,7 @@ export const FAQPage = () => {
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo path="/faq" title="FAQ | Company Xceleration" description="Answers about how Company Xceleration helps founders and leadership teams build systems, align leaders and scale." jsonLd={faqJsonLd(FAQS)} />
             <Navbar />
 
             <main className="pt-32">

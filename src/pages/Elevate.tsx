@@ -4,6 +4,7 @@ import { Check, Play, X, Star } from 'lucide-react';
 import { Button } from '../components/Button';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { TeamMember } from '../components/Team';
 import { TEAM_MEMBERS } from '../data/teamMembers';
 
@@ -65,6 +66,7 @@ export const Elevate = () => {
 
     return (
         <div className="bg-background min-h-screen text-text-primary selection:bg-primary/30 font-body">
+            <Seo path="/elevate" title="Coaching | Company Xceleration" description="Leadership coaching and operating system implementation for founders and executive teams from Company Xceleration." />
             <Navbar />
 
             <main>

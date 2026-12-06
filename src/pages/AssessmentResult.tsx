@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { Button } from '../components/Button';
 import { ArrowRight, Mail, CheckCircle2, AlertTriangle, HelpCircle, Target } from 'lucide-react';
 import { assessmentResults } from '../data/assessmentContent';
@@ -74,6 +75,7 @@ I would like to discuss next steps.
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo path="/assessment/result" title="Your Self-Audit Result | Company Xceleration" description="Your leadership and systems self-audit result." noindex />
             <Navbar />
 
             {/* Hero Section */}
