@@ -3,7 +3,7 @@ import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { TEAM_MEMBERS } from '../data/teamMembers';
 import { Button } from '../components/Button';
-import { Mail, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const bookingLink = (name?: string) => {
@@ -88,15 +88,14 @@ export const SpeakersPage = () => {
                         <div>
                             <p className="text-sm font-bold uppercase tracking-widest text-accent mb-4">Keynote Speakers</p>
                             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-6xl font-bold font-heading leading-tight mb-6">
-                                Matthew and Dan Cox
+                                Book a Speaker
                             </motion.h1>
                             <p className="text-xl text-white/80 max-w-xl mb-8">
-                                Two brothers who built a behavioral health company to 190 employees. TEDx speakers. Booked for keynotes, workshops and panels.
+                                Keynotes, workshops and panels from operators who have built and run real organizations. Matthew and Dan Cox are TEDx speakers who built a behavioral health company to 190 employees.
                             </p>
                             <div className="flex flex-wrap gap-3">
-                                <Button variant="inverse" size="lg" onClick={() => (window.location.href = bookingLink('Matthew and Dan Cox'))}>
-                                    <Mail className="w-5 h-5 mr-2" />
-                                    Book Matthew and Dan
+                                <Button variant="inverse" size="lg" onClick={() => (window.location.href = '#speakers')}>
+                                    Meet the speakers
                                 </Button>
                             </div>
                         </div>
@@ -124,7 +123,7 @@ export const SpeakersPage = () => {
                     </div>
                 </section>
 
-                <section className="container mx-auto px-6 py-20">
+                <section id="speakers" className="container mx-auto px-6 py-20 scroll-mt-20">
                     <div className="max-w-5xl mx-auto">
                         <h2 className="text-sm font-bold uppercase tracking-widest text-primary mb-8 text-center">Our speakers</h2>
                         <div className="space-y-8">
