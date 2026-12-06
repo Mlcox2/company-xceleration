@@ -7,10 +7,6 @@ import { Button } from '../components/Button';
 import { Play, Phone, Mail, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const bookingLink = (name?: string) => {
-    const subject = name ? `Speaker Booking Request: ${name}` : 'Speaker Booking Request';
-    return `mailto:matthew@xcel.team?subject=${encodeURIComponent(subject)}`;
-};
 
 const byName = (n: string) => TEAM_MEMBERS.find((m) => m.name === n)!;
 
@@ -96,7 +92,7 @@ const SPEAKERS: Speaker[] = [
     },
 ];
 
-const SpeakerCard = ({ s, index, onWatch }: { s: Speaker; index: number; onWatch: (id: string) => void }) => (
+const SpeakerCard = ({ s, index, onWatch, onBook }: { s: Speaker; index: number; onWatch: (id: string) => void; onBook: (name: string) => void }) => (
     <motion.article
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -124,7 +120,7 @@ const SpeakerCard = ({ s, index, onWatch }: { s: Speaker; index: number; onWatch
                 ))}
             </div>
             <div className="mt-auto flex flex-wrap gap-3">
-                <Button onClick={() => (window.location.href = bookingLink(s.name))}>Book {s.short}</Button>
+                <Button onClick={() => onBook(s.name)}>Book {s.short}</Button>
                 {s.talk && (
                     <Button variant="outline" onClick={() => onWatch(s.talk!)}>
                         <Play className="w-4 h-4 mr-2" />
@@ -136,16 +132,18 @@ const SpeakerCard = ({ s, index, onWatch }: { s: Speaker; index: number; onWatch
     </motion.article>
 );
 
-const InquiryForm = () => {
-    const [f, setF] = useState({ name: '', email: '', org: '', date: '', city: '', size: '', type: 'Keynote', who: 'Not sure yet', notes: '' });
+const InquiryForm = ({ who, setWho }: { who: string; setWho: (v: string) => void }) => {
+    const [sent, setSent] = useState(false);
+    const [f, setF] = useState({ name: '', email: '', org: '', date: '', city: '', size: '', type: 'Keynote', notes: '' });
     const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
         const body = [
             `Name: ${f.name}`, `Email: ${f.email}`, `Organization: ${f.org}`,
             `Event date: ${f.date}`, `City: ${f.city}`, `Audience size: ${f.size}`,
-            `Format: ${f.type}`, `Speaker: ${f.who}`, '', f.notes,
+            `Format: ${f.type}`, `Speaker: ${who}`, '', f.notes,
         ].join('\n');
+        setSent(true);
         window.location.href = `mailto:matthew@xcel.team?subject=${encodeURIComponent('Speaker Inquiry: ' + (f.org || f.name))}&body=${encodeURIComponent(body)}`;
     };
     const input = 'w-full rounded-lg bg-white text-navy px-3 py-2.5 text-sm border border-white/20 focus:outline-none focus:ring-2 focus:ring-accent';
@@ -166,13 +164,18 @@ const InquiryForm = () => {
                     </select>
                 </div>
                 <div className="sm:col-span-2"><label className={label}>Speaker</label>
-                    <select className={input} value={f.who} onChange={set('who')}>
+                    <select className={input} value={who} onChange={(e) => setWho(e.target.value)}>
                         {['Not sure yet', ...SPEAKERS.map((x) => x.name)].map((o) => <option key={o}>{o}</option>)}
                     </select>
                 </div>
                 <div className="sm:col-span-2"><label className={label}>What should the audience walk away with?</label><textarea rows={3} className={input} value={f.notes} onChange={set('notes')} /></div>
             </div>
             <Button type="submit" variant="inverse" size="lg" fullWidth>Send inquiry</Button>
+            {sent && (
+                <p className="text-sm text-white/80 leading-relaxed">
+                    Your email app should have opened with your details filled in. If nothing opened, email <a className="underline" href="mailto:matthew@xcel.team">matthew@xcel.team</a> or call <a className="underline" href="tel:7028170212">702-817-0212</a>.
+                </p>
+            )}
         </form>
     );
 };
@@ -180,7 +183,9 @@ const InquiryForm = () => {
 export const SpeakersPage = () => {
     const [active, setActive] = useState(0);
     const [playing, setPlaying] = useState(false);
+    const [who, setWho] = useState('Not sure yet');
     const talk = TALKS[active];
+    const book = (name: string) => { setWho(name); document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     const watch = (id: string) => {
         const i = TALKS.findIndex((t) => t.id === id);
         if (i >= 0) { setActive(i); setPlaying(true); document.getElementById('reel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -292,7 +297,7 @@ export const SpeakersPage = () => {
                         <h2 className="text-sm font-bold uppercase tracking-widest text-primary mb-8 text-center">Our speakers</h2>
                         <div className="space-y-8">
                             {SPEAKERS.map((s, i) => (
-                                <SpeakerCard key={s.name} s={s} index={i} onWatch={watch} />
+                                <SpeakerCard key={s.name} s={s} index={i} onWatch={watch} onBook={book} />
                             ))}
                         </div>
                     </div>
@@ -350,7 +355,7 @@ export const SpeakersPage = () => {
                                 <a href="mailto:matthew@xcel.team" className="flex items-center gap-3 text-white/90 hover:text-white"><Mail size={18} /> matthew@xcel.team</a>
                             </div>
                         </div>
-                        <InquiryForm />
+                        <InquiryForm who={who} setWho={setWho} />
                     </div>
                 </section>
             </main>
