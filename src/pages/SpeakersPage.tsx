@@ -303,18 +303,25 @@ export const SpeakersPage = () => {
                 </section>
 
                 <section className="container mx-auto px-6 py-20">
-                    <div className="max-w-3xl mx-auto rounded-3xl bg-white border border-slate-200 p-10">
-                        <h2 className="text-2xl font-bold text-navy font-heading mb-5">Included at no extra charge</h2>
-                        <ul className="space-y-4 mb-6">
-                            {INCLUDED.map((x) => (
-                                <li key={x} className="flex gap-3 text-text-secondary text-sm leading-relaxed">
-                                    <Check className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                                    {x}
-                                </li>
-                            ))}
-                        </ul>
-                        <div className="flex flex-wrap gap-2">
-                            {AVAILABLE.map((a) => <span key={a} className="px-3 py-1 rounded-full bg-slate-100 text-navy text-xs font-semibold">{a}</span>)}
+                    <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+                        <div className="rounded-3xl bg-white border border-slate-200 p-10">
+                            <h2 className="text-2xl font-bold text-navy font-heading mb-2">Book us for</h2>
+                            <p className="text-text-secondary text-sm mb-5">Fees depend on the format, date and travel.</p>
+                            <div className="flex flex-wrap gap-2">
+                                {AVAILABLE.map((a) => <span key={a} className="px-3 py-1.5 rounded-full bg-slate-100 text-navy text-sm font-semibold">{a}</span>)}
+                            </div>
+                        </div>
+                        <div className="rounded-3xl bg-navy text-white p-10">
+                            <h2 className="text-2xl font-bold font-heading mb-2">Every booking also includes</h2>
+                            <p className="text-white/70 text-sm mb-5">These extras cost you nothing.</p>
+                            <ul className="space-y-4">
+                                {INCLUDED.map((x) => (
+                                    <li key={x} className="flex gap-3 text-white/90 text-sm leading-relaxed">
+                                        <Check className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                                        {x}
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     </div>
                 </section>
