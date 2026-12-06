@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Mountain, Check, CalendarDays, MapPin, Utensils, Users, ShieldCheck } from 'lucide-react';
+import { Mountain, Check, CalendarDays, MapPin, Utensils, Users } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { Button } from '../components/Button';
@@ -38,7 +38,7 @@ export const RetreatsPage = () => (
                     <p className="text-xl text-white/80 max-w-2xl mx-auto mb-8">
                         Three days at a Utah lakehouse with your leadership team, led by Matthew and Dan Cox.
                     </p>
-                    <Button variant="inverse" size="lg" onClick={() => (window.location.href = '/booking')}>Book a call about the retreat</Button>
+                    <Button variant="inverse" size="lg" onClick={() => (window.open('https://246835029.hs-sites-na2.com/utah-leadership-retreat', '_blank', 'noopener'))}>Reserve your team's seats</Button>
                 </div>
             </section>
 
@@ -85,12 +85,7 @@ export const RetreatsPage = () => (
             </section>
 
             <section className="container mx-auto px-6 py-20">
-                <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-center">
-                    <div className="rounded-3xl bg-navy text-white p-10">
-                        <ShieldCheck className="w-10 h-10 text-accent mb-4" />
-                        <h2 className="text-2xl font-bold font-heading mb-3">Our guarantee</h2>
-                        <p className="text-white/85 leading-relaxed">If your team leaves without a working plan, your next quarter of coaching is free.</p>
-                    </div>
+                <div className="max-w-xl mx-auto text-center">
                     <div>
                         <img src="/assets/images/brothers.jpg" alt="Matthew and Dan Cox" className="w-full h-64 object-cover rounded-3xl mb-5" />
                         <h3 className="text-xl font-bold text-navy mb-1">Hosted by Matthew and Dan Cox</h3>
@@ -102,8 +97,8 @@ export const RetreatsPage = () => (
             <section className="bg-navy text-white py-16 text-center">
                 <div className="container mx-auto px-6 max-w-2xl">
                     <h2 className="text-3xl font-bold font-heading mb-4">Want a seat for your team?</h2>
-                    <p className="text-white/80 mb-8">Book a free discovery call. We'll talk through your team, the dates and the right number of seats.</p>
-                    <Button variant="inverse" size="lg" onClick={() => (window.location.href = '/booking')}>Book a Discovery Call</Button>
+                    <p className="text-white/80 mb-8">See the full details, the number of seats and the schedule, then tell us who is coming.</p>
+                    <Button variant="inverse" size="lg" onClick={() => (window.open('https://246835029.hs-sites-na2.com/utah-leadership-retreat', '_blank', 'noopener'))}>Reserve your team's seats</Button>
                 </div>
             </section>
         </main>
