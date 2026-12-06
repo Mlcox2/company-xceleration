@@ -38,7 +38,7 @@ export const RetreatsPage = () => (
                     <p className="text-xl text-white/80 max-w-2xl mx-auto mb-8">
                         Three days at a Utah lakehouse with your leadership team, led by Matthew and Dan Cox.
                     </p>
-                    <Button variant="inverse" size="lg" onClick={() => (window.location.href = '/booking')}>Book a call about the retreat</Button>
+                    <Button variant="inverse" size="lg" onClick={() => (window.open('https://246835029.hs-sites-na2.com/utah-leadership-retreat', '_blank', 'noopener'))}>Reserve your team's seats</Button>
                 </div>
             </section>
 
@@ -103,7 +103,7 @@ export const RetreatsPage = () => (
                 <div className="container mx-auto px-6 max-w-2xl">
                     <h2 className="text-3xl font-bold font-heading mb-4">Want a seat for your team?</h2>
                     <p className="text-white/80 mb-8">Book a free discovery call. We'll talk through your team, the dates and the right number of seats.</p>
-                    <Button variant="inverse" size="lg" onClick={() => (window.location.href = '/booking')}>Book a Discovery Call</Button>
+                    <Button variant="inverse" size="lg" onClick={() => (window.open('https://246835029.hs-sites-na2.com/utah-leadership-retreat', '_blank', 'noopener'))}>Reserve your team's seats</Button>
                 </div>
             </section>
         </main>
