@@ -45,6 +45,15 @@ const SPEAKERS: Speaker[] = [
         topics: ['Medicaid and public health', 'Behavioral health service delivery'],
         bio: byName('Kim Riggs').bio!,
     },
+    {
+        name: 'Dr. Michael Hatch',
+        short: 'Mike',
+        role: 'Senior Pastor | Leadership Trainer | Community Convener',
+        photo: byName('Dr. Michael Hatch').image,
+        focus: 'object-top',
+        topics: ['Leadership', 'Strengthening the family', 'Community and faith partnerships'],
+        bio: byName('Dr. Michael Hatch').bio!,
+    },
 ];
 
 const SpeakerCard = ({ s, index }: { s: Speaker; index: number }) => (
