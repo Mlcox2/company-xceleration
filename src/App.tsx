@@ -33,10 +33,8 @@ function HubSpotRouteTracker() {
     return null;
 }
 
-function App() {
+export function AppRoutes() {
     return (
-        <Router>
-            <HubSpotRouteTracker />
             <AnimatePresence mode="wait">
                 <Routes>
                     <Route path="/" element={<Home />} />
@@ -73,6 +71,14 @@ function App() {
                     )}
                 </Routes>
             </AnimatePresence>
+    )
+}
+
+function App() {
+    return (
+        <Router>
+            <HubSpotRouteTracker />
+            <AppRoutes />
         </Router>
     )
 }

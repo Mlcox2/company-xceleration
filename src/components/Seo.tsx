@@ -26,6 +26,10 @@ export const Seo = ({ title, description, path, image = DEFAULT_IMAGE, noindex, 
     const url = `${SITE}${path}`;
     const ld = jsonLd ? JSON.stringify(jsonLd) : '';
 
+    if (typeof document === 'undefined') {
+        (globalThis as any).__SEO__ = { title, description, path, image, noindex, jsonLd: ld };
+    }
+
     useEffect(() => {
         document.title = title;
         setMeta('name', 'description', description);
