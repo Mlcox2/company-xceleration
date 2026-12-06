@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { Button } from '../components/Button';
 import { TEAM_MEMBERS, LEAD_SYSTEM_SPECIALISTS, type TeamMember } from '../data/teamMembers';
 import { Linkedin, X } from 'lucide-react';
@@ -99,6 +100,7 @@ export const TeamPage = () => {
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo path="/team" title="Our Team | Company Xceleration" description="Meet the operators, coaches and specialists at Company Xceleration, led by brothers Matthew and Dan Cox." />
             <Navbar />
 
             <main className="pt-32">

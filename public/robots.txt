@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /assessment/result
+
+Sitemap: https://www.xcel.team/sitemap.xml

@@ -2,6 +2,9 @@ import { motion } from 'framer-motion';
 import { Mountain, Check, CalendarDays, MapPin, Utensils, Users, ShieldCheck } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo, faqJsonLd } from '../components/Seo';
+import { QA } from '../components/QA';
+import { RETREAT_QA } from '../data/seoFaqs';
 import { Button } from '../components/Button';
 
 const GET = [
@@ -26,6 +29,12 @@ const STEPS = [
 
 export const RetreatsPage = () => (
     <div className="bg-background min-h-screen text-text-primary font-body">
+        <Seo
+            path="/retreats"
+            title="Utah Leadership Retreat | Three Days at Sand Hollow Lake"
+            description="A three-day leadership retreat for teams at a lakehouse near Sand Hollow Lake, Utah. Four teams, 16 seats, hosted by Matthew and Dan Cox. Leave with a plan, not a binder."
+            jsonLd={faqJsonLd(RETREAT_QA)}
+        />
         <Navbar />
         <main>
             <section className="relative bg-navy text-white pt-36 pb-20 overflow-hidden">
@@ -98,6 +107,8 @@ export const RetreatsPage = () => (
                     </div>
                 </div>
             </section>
+
+            <QA title="Retreat questions" items={RETREAT_QA} />
 
             <section className="bg-navy text-white py-16 text-center">
                 <div className="container mx-auto px-6 max-w-2xl">
