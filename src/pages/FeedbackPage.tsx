@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { Button } from '../components/Button';
 import { identifyContact } from '../lib/hubspot';
 
@@ -68,6 +69,7 @@ export const FeedbackPage = () => {
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo path="/feedback" title="Feedback | Company Xceleration" description="Share feedback with Company Xceleration." noindex />
             <Navbar />
 
             <main className="pt-32 pb-24">

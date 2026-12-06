@@ -32,7 +32,7 @@ export const RetreatsPage = () => (
         <Seo
             path="/retreats"
             title="Utah Leadership Retreat | Three Days at Sand Hollow Lake"
-            description="A three-day leadership retreat for teams at a lakehouse near Sand Hollow Lake, Utah. Four teams, 16 seats, hosted by Matthew and Dan Cox. Leave with a plan, not a binder."
+            description="A three-day leadership retreat at a lakehouse near Sand Hollow Lake, Utah. Four teams, 16 seats, hosted by Matthew and Dan Cox. Leave with a plan."
             jsonLd={faqJsonLd(RETREAT_QA)}
         />
         <Navbar />

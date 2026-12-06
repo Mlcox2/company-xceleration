@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { ChevronLeft, CheckCircle2 } from 'lucide-react';
 import { surveyQuestions, assessmentResults } from '../data/assessmentContent';
 import type { Temperature, Category } from '../data/assessmentContent';
@@ -85,6 +86,7 @@ export const Assessment = () => {
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body flex flex-col">
+            <Seo path="/assessment" title="Free Leadership and Systems Self-Audit | Company Xceleration" description="Take the free self-audit to see where your leadership and systems are strong and where your business depends too much on you." />
             <Navbar />
 
             <main className="flex-grow pt-32 pb-20 px-6">

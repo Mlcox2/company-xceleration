@@ -1,5 +1,6 @@
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Seo } from '../components/Seo';
 import { motion } from 'framer-motion';
 
 const LAST_UPDATED = 'October 15, 2026';
@@ -14,6 +15,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 export const PrivacyPage = () => {
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
+            <Seo path="/privacy" title="Privacy Policy | Company Xceleration" description="How Company Xceleration collects, uses and protects your information." />
             <Navbar />
 
             <main className="pt-32">
