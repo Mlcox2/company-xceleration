@@ -117,6 +117,12 @@ const SpeakerCard = ({ s, index, onWatch }: { s: Speaker; index: number; onWatch
                 ))}
             </div>
             <p className="text-text-secondary text-sm leading-relaxed mb-6">{s.bio}</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-text-secondary mb-2">Available for</p>
+            <div className="flex flex-wrap gap-2 mb-6">
+                {AVAILABLE.map((a) => (
+                    <span key={a} className="px-3 py-1 rounded-full border border-slate-200 text-navy text-xs font-semibold">{a}</span>
+                ))}
+            </div>
             <div className="mt-auto flex flex-wrap gap-3">
                 <Button onClick={() => (window.location.href = bookingLink(s.name))}>Book {s.short}</Button>
                 {s.talk && (
@@ -240,6 +246,10 @@ export const SpeakersPage = () => {
                         </div>
 
                         <div className="text-center mt-10">
+                            <p className="text-xs font-bold uppercase tracking-widest text-white/60 mb-3">Available for</p>
+                            <div className="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto mb-8">
+                                {AVAILABLE.map((a) => <span key={a} className="px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-sm font-semibold">{a}</span>)}
+                            </div>
                             <Button variant="inverse" size="lg" onClick={() => (window.location.href = '#book')}>Check availability</Button>
                             <p className="text-white/60 text-sm mt-3">Matthew and Dan accept a limited number of bookings per year.</p>
                         </div>
@@ -303,26 +313,17 @@ export const SpeakersPage = () => {
                 </section>
 
                 <section className="container mx-auto px-6 py-20">
-                    <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
-                        <div className="rounded-3xl bg-white border border-slate-200 p-10">
-                            <h2 className="text-2xl font-bold text-navy font-heading mb-2">Book us for</h2>
-                            <p className="text-text-secondary text-sm mb-5">Fees depend on the format, date and travel.</p>
-                            <div className="flex flex-wrap gap-2">
-                                {AVAILABLE.map((a) => <span key={a} className="px-3 py-1.5 rounded-full bg-slate-100 text-navy text-sm font-semibold">{a}</span>)}
-                            </div>
-                        </div>
-                        <div className="rounded-3xl bg-navy text-white p-10">
-                            <h2 className="text-2xl font-bold font-heading mb-2">Every booking also includes</h2>
-                            <p className="text-white/70 text-sm mb-5">These extras cost you nothing.</p>
-                            <ul className="space-y-4">
-                                {INCLUDED.map((x) => (
-                                    <li key={x} className="flex gap-3 text-white/90 text-sm leading-relaxed">
-                                        <Check className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                                        {x}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                    <div className="max-w-3xl mx-auto rounded-3xl bg-navy text-white p-10">
+                        <h2 className="text-2xl font-bold font-heading mb-2">Every booking also includes</h2>
+                        <p className="text-white/70 text-sm mb-5">These extras cost you nothing.</p>
+                        <ul className="space-y-4">
+                            {INCLUDED.map((x) => (
+                                <li key={x} className="flex gap-3 text-white/90 text-sm leading-relaxed">
+                                    <Check className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                                    {x}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </section>
 
