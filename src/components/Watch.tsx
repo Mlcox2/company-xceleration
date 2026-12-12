@@ -2,13 +2,13 @@ import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Headphones, ChevronLeft, ChevronRight } from 'lucide-react';
 
-type Clip = { key: string; title: string; kicker: string; kind: 'file' | 'drive' | 'youtube'; src: string };
+type Clip = { key: string; title: string; kicker: string; kind: 'file' | 'drive' | 'youtube'; src: string; flip?: boolean };
 
 const CLIPS: Clip[] = [
-    { key: 'communication', title: 'Communication', kicker: 'Leadership lesson', kind: 'file', src: '/assets/media/communication.mp4' },
-    { key: 'silence', title: "Silence Doesn't Mean Agreement", kicker: 'Leadership lesson', kind: 'file', src: '/assets/media/silence.mp4' },
+    { key: 'communication', title: 'Communication is the key to culture and transparency in a business', kicker: 'Leadership lesson', kind: 'file', src: '/assets/media/communication.mp4' },
+    { key: 'silence', title: "Silence Doesn't Mean Agreement", kicker: 'Leadership lesson', kind: 'file', src: '/assets/media/silence.mp4', flip: true },
     { key: 'trust', title: 'Lead with Trust: Creating Safe Spaces for Honest Dialogue', kicker: 'Leadership lesson', kind: 'drive', src: '1B5NtC_u3NZs-3YDeAwrLJmOvTCYOAP-7' },
-    { key: 'feedback', title: 'Asking for Feedback: A Sign of a Strong Leader', kicker: 'Leadership lesson', kind: 'drive', src: '1b4IPmwx5jFMfpRqbN4weFnxWPFaGzDxh' },
+    { key: 'feedback', title: 'Asking for Feedback: A Sign of a Strong Leader', kicker: 'Leadership lesson', kind: 'drive', src: '1b4IPmwx5jFMfpRqbN4weFnxWPFaGzDxh', flip: true },
     { key: 'adaptability', title: 'Mature Adaptability: Thriving During Times of Change', kicker: 'Leadership lesson', kind: 'youtube', src: 'Og4m0aiNn8w' },
 ];
 
@@ -30,7 +30,7 @@ const ClipCard = ({ clip }: { clip: Clip }) => {
                         />
                     )
                 ) : (
-                    <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${clip.title}`} className="absolute inset-0 w-full h-full group text-left bg-gradient-to-br from-navy via-navy to-primary p-6 flex flex-col">
+                    <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${clip.title}`} className={`absolute inset-0 w-full h-full group text-left ${clip.flip ? 'bg-gradient-to-tl' : 'bg-gradient-to-br'} from-navy via-navy to-primary p-6 flex flex-col`}>
                         <span className="text-xs font-bold tracking-[0.2em] uppercase text-accent">{clip.kicker}</span>
                         <span className="mt-4 text-2xl sm:text-3xl font-bold font-heading text-white leading-tight">{clip.title.split(':')[0]}</span>
                         {clip.title.includes(':') && <span className="mt-2 text-sm text-white/75 leading-snug">{clip.title.split(':').slice(1).join(':').trim()}</span>}
