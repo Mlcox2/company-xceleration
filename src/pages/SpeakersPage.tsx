@@ -17,6 +17,7 @@ const TALKS: { id: string; who: string; title: string; poster: string; pos: stri
     { id: 'reel', who: 'Matthew and Dan Cox', label: 'Speaker reel', title: 'Watch the 90 second reel', poster: '/assets/images/speaker-reel-poster.jpg', pos: 'object-center', src: '/assets/video/speaker-reel.mp4' },
     { id: 'o7q4RdmEbSU', who: 'Matthew Cox', title: 'Beyond Labels: Navigating Learning Disabilities with Courage', poster: '/assets/images/tedx-stage.jpg', pos: 'object-center' },
     { id: 'VB2zKRbt3Bk', who: 'Dan Cox', title: 'Elevating Expertise: How Skill Synergy Shapes Success', poster: '/assets/images/speaker-dan.jpg', pos: 'object-[50%_30%]' },
+    { id: '3w3L6m6tDF8', who: 'Matthew Cox', label: 'Matthew Cox | Speaking', title: 'Matthew Cox speaking', poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', pos: 'object-center' },
 ];
 
 const PROOF = [
@@ -241,15 +242,15 @@ export const SpeakersPage = () => {
                                         <iframe
                                             key={talk.id}
                                             src={`https://www.youtube-nocookie.com/embed/${talk.id}?autoplay=1&rel=0`}
-                                            title={`${talk.who} TEDx talk`}
+                                            title={`${talk.who}: ${talk.title}`}
                                             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                                             allowFullScreen
                                             className="absolute inset-0 w-full h-full"
                                         />
                                     )
                                 ) : (
-                                    <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${talk.who}'s TEDx talk`} className="group absolute inset-0 w-full h-full">
-                                        <img src={talk.poster} alt={`${talk.who} on the TEDx stage`} className={`w-full h-full object-cover ${talk.pos}`} />
+                                    <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${talk.title}`} className="group absolute inset-0 w-full h-full">
+                                        <img src={talk.poster} alt={`${talk.who}: ${talk.title}`} className={`w-full h-full object-cover ${talk.pos}`} />
                                         <span className="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors" />
                                         <span className="absolute inset-0 flex items-center justify-center">
                                             <span className="w-20 h-20 rounded-full bg-white/95 text-navy flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform">
@@ -259,7 +260,7 @@ export const SpeakersPage = () => {
                                     </button>
                                 )}
                             </div>
-                            <div className="grid sm:grid-cols-3 gap-3 mt-4">
+                            <div className="grid sm:grid-cols-2 gap-3 mt-4">
                                 {TALKS.map((t, i) => (
                                     <button
                                         key={t.id}
