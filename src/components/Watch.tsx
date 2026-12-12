@@ -10,6 +10,7 @@ const CLIPS: Clip[] = [
     { key: 'trust', title: 'Lead with Trust: Creating Safe Spaces for Honest Dialogue', kicker: 'Leadership lesson', kind: 'drive', src: '1B5NtC_u3NZs-3YDeAwrLJmOvTCYOAP-7' },
     { key: 'feedback', title: 'Asking for Feedback: A Sign of a Strong Leader', kicker: 'Leadership lesson', kind: 'drive', src: '1b4IPmwx5jFMfpRqbN4weFnxWPFaGzDxh', flip: true },
     { key: 'adaptability', title: 'Mature Adaptability: Thriving During Times of Change', kicker: 'Leadership lesson', kind: 'youtube', src: 'Og4m0aiNn8w' },
+    { key: 'founder', title: 'Founder Mindset: Why Structure Is an Act of Compassion', kicker: 'Leadership lesson', kind: 'file', src: '/assets/media/founder-mindset.mp4' },
 ];
 
 const PREVIEW_MS = 4000;
