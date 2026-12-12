@@ -3,11 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from './Button';
 import { ArrowRight, Play, X } from 'lucide-react';
 
-export const Hero = () => {
-    const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+const HERO_VIDEOS = [
+    { id: 'VB2zKRbt3Bk', poster: '/assets/images/tedx-stage.jpg', alt: 'Dan Cox at the TEDx St. George stage', caption: 'Dan Cox at TEDx St. George', title: 'Dan Cox at TEDx St. George: Elevating Expertise' },
+    { id: '3w3L6m6tDF8', poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', alt: 'Matthew Cox speaking', caption: 'Matthew Cox speaking', title: 'Matthew Cox speaking' },
+];
 
-    const openVideo = () => setIsVideoModalOpen(true);
-    const closeVideo = () => setIsVideoModalOpen(false);
+export const Hero = () => {
+    const [activeVideo, setActiveVideo] = useState<(typeof HERO_VIDEOS)[number] | null>(null);
+
+    const closeVideo = () => setActiveVideo(null);
 
     return (
         <section className="relative min-h-screen flex items-center pt-28 overflow-hidden bg-background">
@@ -47,35 +51,40 @@ export const Hero = () => {
                     </figure>
                 </motion.div>
 
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                    className="relative hidden lg:block group cursor-pointer"
-                    onClick={openVideo}
-                >
-                    <div className="absolute -inset-4 bg-primary/20 rounded-2xl blur-3xl group-hover:bg-primary/30 transition-colors" />
-                    <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-                        <img
-                            src="/assets/images/tedx-stage.jpg"
-                            alt="Dan Cox at the TEDx St. George stage"
-                            className="w-full aspect-video object-cover transform group-hover:scale-105 transition-transform duration-700"
-                        />
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
-                            <div className="w-20 h-20 bg-primary/90 rounded-full flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:scale-110 transition-transform">
-                                <Play className="w-8 h-8 text-white ml-1" fill="currentColor" />
+                <div className="hidden lg:flex flex-col gap-8">
+                    {HERO_VIDEOS.map((v, i) => (
+                        <motion.div
+                            key={v.id}
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.8, delay: 0.2 + i * 0.15 }}
+                            className="relative group cursor-pointer"
+                            onClick={() => setActiveVideo(v)}
+                        >
+                            <div className="absolute -inset-4 bg-primary/20 rounded-2xl blur-3xl group-hover:bg-primary/30 transition-colors" />
+                            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+                                <img
+                                    src={v.poster}
+                                    alt={v.alt}
+                                    className="w-full aspect-video object-cover transform group-hover:scale-105 transition-transform duration-700"
+                                />
+                                <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
+                                    <div className="w-20 h-20 bg-primary/90 rounded-full flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:scale-110 transition-transform">
+                                        <Play className="w-8 h-8 text-white ml-1" fill="currentColor" />
+                                    </div>
+                                </div>
+                                <div className="absolute bottom-0 inset-x-0 px-5 py-3 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-semibold">
+                                    {v.caption}
+                                </div>
                             </div>
-                        </div>
-                        <div className="absolute bottom-0 inset-x-0 px-5 py-3 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-semibold">
-                            Dan Cox at TEDx St. George
-                        </div>
-                    </div>
-                </motion.div>
+                        </motion.div>
+                    ))}
+                </div>
             </div>
 
             {/* Video Modal */}
             <AnimatePresence>
-                {isVideoModalOpen && (
+                {activeVideo && (
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -94,8 +103,9 @@ export const Hero = () => {
                             onClick={(e) => e.stopPropagation()}
                         >
                             <iframe
-                                src="https://www.youtube-nocookie.com/embed/VB2zKRbt3Bk?autoplay=1&rel=0"
-                                title="Dan Cox at TEDx St. George: Elevating Expertise"
+                                key={activeVideo.id}
+                                src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?autoplay=1&rel=0`}
+                                title={activeVideo.title}
                                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                                 allowFullScreen
                                 className="w-full h-full"
