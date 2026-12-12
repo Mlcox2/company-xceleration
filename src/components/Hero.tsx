@@ -5,7 +5,7 @@ import { ArrowRight, Play, X } from 'lucide-react';
 
 const HERO_VIDEOS = [
     { id: 'VB2zKRbt3Bk', poster: '/assets/images/tedx-stage.jpg', alt: 'Dan Cox at the TEDx St. George stage', caption: 'Dan Cox at TEDx St. George', sub: '', title: 'Dan Cox at TEDx St. George: Elevating Expertise' },
-    { id: '3w3L6m6tDF8', poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', alt: "Matthew Cox interview with Kevin Harrington", caption: "Matthew's interview with Kevin Harrington", sub: 'Original Shark Tank investor and infomercial pioneer', title: "Matthew's interview with Kevin Harrington" },
+    { id: '3w3L6m6tDF8', poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', alt: "Kevin Harrington interviews Matthew Cox", caption: "Kevin Harrington interviews Matthew Cox", sub: 'Original Shark Tank investor and infomercial pioneer', title: "Kevin Harrington interviews Matthew Cox" },
 ];
 
 export const Hero = () => {
