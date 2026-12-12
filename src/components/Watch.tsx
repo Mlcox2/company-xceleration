@@ -8,19 +8,19 @@ const VIDEOS = [
 ];
 
 const SHORTS = [
-    { id: '1B5NtC_u3NZs-3YDeAwrLJmOvTCYOAP-7', title: 'Lead with Trust: Creating Safe Spaces for Honest Dialogue' },
-    { id: '1b4IPmwx5jFMfpRqbN4weFnxWPFaGzDxh', title: 'Asking for Feedback: A Sign of a Strong Leader' },
-    { id: '1---e1FRoGif8mCTPr03XEJVsVqL5IN49', title: 'Mature Adaptability: Thriving During Times of Change' },
+    { id: '1B5NtC_u3NZs-3YDeAwrLJmOvTCYOAP-7', yt: false, title: 'Lead with Trust: Creating Safe Spaces for Honest Dialogue' },
+    { id: '1b4IPmwx5jFMfpRqbN4weFnxWPFaGzDxh', yt: false, title: 'Asking for Feedback: A Sign of a Strong Leader' },
+    { id: 'Og4m0aiNn8w', yt: true, title: 'Mature Adaptability: Thriving During Times of Change' },
 ];
 
-const ShortCard = ({ id, title }: { id: string; title: string }) => {
+const ShortCard = ({ id, title, yt }: { id: string; title: string; yt: boolean }) => {
     const [playing, setPlaying] = useState(false);
     return (
         <div data-playing={playing} className="snap-start shrink-0 w-56 sm:w-64 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
             <div className="relative aspect-[9/16] bg-navy">
                 {playing ? (
                     <iframe
-                        src={`https://drive.google.com/file/d/${id}/preview`}
+                        src={yt ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : `https://drive.google.com/file/d/${id}/preview`}
                         title={title}
                         allow="autoplay; fullscreen"
                         allowFullScreen
@@ -28,7 +28,7 @@ const ShortCard = ({ id, title }: { id: string; title: string }) => {
                     />
                 ) : (
                     <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${title}`} className="absolute inset-0 w-full h-full group">
-                        <img src={`https://drive.google.com/thumbnail?id=${id}&sz=w480`} alt="" loading="lazy" className="w-full h-full object-cover" />
+                        <img src={yt ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : `https://drive.google.com/thumbnail?id=${id}&sz=w480`} alt="" loading="lazy" className="w-full h-full object-cover" />
                         <span className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors" />
                         <span className="absolute inset-0 flex items-center justify-center">
                             <span className="w-14 h-14 rounded-full bg-primary/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
