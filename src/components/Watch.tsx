@@ -1,68 +1,121 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Headphones, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, Headphones } from 'lucide-react';
 
-type Clip = { key: string; title: string; kicker: string; kind: 'file' | 'drive' | 'youtube'; src: string; flip?: boolean };
-
-const CLIPS: Clip[] = [
-    { key: 'communication', title: 'Communication is the key to culture and transparency in a business', kicker: 'Leadership lesson', kind: 'file', src: '/assets/media/communication.mp4' },
-    { key: 'silence', title: "Silence Doesn't Mean Agreement", kicker: 'Leadership lesson', kind: 'file', src: '/assets/media/silence.mp4', flip: true },
-    { key: 'trust', title: 'Lead with Trust: Creating Safe Spaces for Honest Dialogue', kicker: 'Leadership lesson', kind: 'drive', src: '1B5NtC_u3NZs-3YDeAwrLJmOvTCYOAP-7' },
-    { key: 'feedback', title: 'Asking for Feedback: A Sign of a Strong Leader', kicker: 'Leadership lesson', kind: 'drive', src: '1b4IPmwx5jFMfpRqbN4weFnxWPFaGzDxh', flip: true },
-    { key: 'adaptability', title: 'Mature Adaptability: Thriving During Times of Change', kicker: 'Leadership lesson', kind: 'youtube', src: 'Og4m0aiNn8w' },
+const VIDEOS = [
+    { id: 'communication', title: 'Communication', sub: 'Matthew Cox', ratio: 'aspect-[4/3]', className: 'sm:flex-1' },
+    { id: 'silence', title: "Silence Doesn't Mean Agreement", sub: 'Dan Cox', ratio: 'aspect-[9/16]', className: 'sm:w-64 sm:shrink-0' },
 ];
 
-const ClipCard = ({ clip }: { clip: Clip }) => {
+const SHORTS = [
+    { id: '1B5NtC_u3NZs-3YDeAwrLJmOvTCYOAP-7', yt: false, title: 'Lead with Trust: Creating Safe Spaces for Honest Dialogue' },
+    { id: '1b4IPmwx5jFMfpRqbN4weFnxWPFaGzDxh', yt: false, title: 'Asking for Feedback: A Sign of a Strong Leader' },
+    { id: 'Og4m0aiNn8w', yt: true, title: 'Mature Adaptability: Thriving During Times of Change' },
+];
+
+const ShortCard = ({ id, title, yt }: { id: string; title: string; yt: boolean }) => {
     const [playing, setPlaying] = useState(false);
     return (
-        <div className="snap-center shrink-0 w-64 sm:w-72 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
+        <div data-playing={playing} className="snap-start shrink-0 w-56 sm:w-64 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
             <div className="relative aspect-[9/16] bg-navy">
                 {playing ? (
-                    clip.kind === 'file' ? (
-                        <video src={clip.src} controls autoPlay playsInline className="absolute inset-0 w-full h-full object-contain bg-black" />
-                    ) : (
-                        <iframe
-                            src={clip.kind === 'youtube' ? `https://www.youtube-nocookie.com/embed/${clip.src}?autoplay=1&rel=0` : `https://drive.google.com/file/d/${clip.src}/preview`}
-                            title={clip.title}
-                            allow="autoplay; encrypted-media; fullscreen"
-                            allowFullScreen
-                            className="absolute inset-0 w-full h-full"
-                        />
-                    )
+                    <iframe
+                        src={yt ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : `https://drive.google.com/file/d/${id}/preview`}
+                        title={title}
+                        allow="autoplay; fullscreen"
+                        allowFullScreen
+                        className="absolute inset-0 w-full h-full"
+                    />
                 ) : (
-                    <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${clip.title}`} className={`absolute inset-0 w-full h-full group text-left ${clip.flip ? 'bg-gradient-to-tl' : 'bg-gradient-to-br'} from-navy via-navy to-primary p-6 flex flex-col`}>
-                        <span className="text-xs font-bold tracking-[0.2em] uppercase text-accent">{clip.kicker}</span>
-                        <span className="mt-4 text-2xl sm:text-3xl font-bold font-heading text-white leading-tight">{clip.title.split(':')[0]}</span>
-                        {clip.title.includes(':') && <span className="mt-2 text-sm text-white/75 leading-snug">{clip.title.split(':').slice(1).join(':').trim()}</span>}
-                        <span className="mt-auto self-center w-16 h-16 rounded-full bg-white/95 text-navy flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                            <Play className="w-7 h-7 ml-1" fill="currentColor" />
+                    <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${title}`} className="absolute inset-0 w-full h-full group">
+                        <img src={yt ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : `https://drive.google.com/thumbnail?id=${id}&sz=w480`} alt="" loading="lazy" className="w-full h-full object-cover" />
+                        <span className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors" />
+                        <span className="absolute inset-0 flex items-center justify-center">
+                            <span className="w-14 h-14 rounded-full bg-primary/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <Play className="w-6 h-6 text-white ml-1" fill="currentColor" />
+                            </span>
                         </span>
-                        <span className="mt-4 self-center text-xs font-semibold tracking-widest uppercase text-white/60">Company Xceleration</span>
                     </button>
                 )}
             </div>
+            <p className="p-4 font-bold text-navy text-sm leading-snug">{title}</p>
         </div>
     );
 };
 
-const Carousel = () => {
+const ShortsScroller = () => {
     const ref = useRef<HTMLDivElement>(null);
-    const move = (dir: 1 | -1) => ref.current?.scrollBy({ left: dir * 300, behavior: 'smooth' });
-    const arrow = 'absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/95 text-navy border border-slate-200 shadow-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors';
+    const paused = useRef(false);
+
+    useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const t = setInterval(() => {
+            const el = ref.current;
+            if (!el || paused.current || el.querySelector('[data-playing="true"]')) return;
+            if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) el.scrollTo({ left: 0, behavior: 'smooth' });
+            else el.scrollBy({ left: 1, behavior: 'auto' });
+        }, 30);
+        return () => clearInterval(t);
+    }, []);
+
     return (
-        <div className="relative max-w-5xl mx-auto">
-            <button type="button" aria-label="Previous video" onClick={() => move(-1)} className={`${arrow} left-1 md:-left-5`}>
-                <ChevronLeft size={22} />
-            </button>
-            <button type="button" aria-label="Next video" onClick={() => move(1)} className={`${arrow} right-1 md:-right-5`}>
-                <ChevronRight size={22} />
-            </button>
-            <div ref={ref} className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {CLIPS.map((c) => (
-                    <ClipCard key={c.key} clip={c} />
-                ))}
-            </div>
+        <div
+            ref={ref}
+            onMouseEnter={() => (paused.current = true)}
+            onMouseLeave={() => (paused.current = false)}
+            onTouchStart={() => (paused.current = true)}
+            onTouchEnd={() => setTimeout(() => (paused.current = false), 4000)}
+            className="flex gap-5 overflow-x-auto snap-x snap-proximity pb-4 max-w-4xl mx-auto mt-10"
+        >
+            {SHORTS.map((v) => (
+                <ShortCard key={v.id} {...v} />
+            ))}
         </div>
+    );
+};
+
+const VideoCard = ({ id, title, sub, ratio, className, delay }: { id: string; title: string; sub: string; ratio: string; className: string; delay: number }) => {
+    const [playing, setPlaying] = useState(false);
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay }}
+            className={`rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm ${className}`}
+        >
+            <div className={`relative ${ratio} bg-black`}>
+                {playing ? (
+                    <video
+                        src={`/assets/media/${id}.mp4`}
+                        poster={`/assets/media/${id}.jpg`}
+                        controls
+                        autoPlay
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover"
+                    />
+                ) : (
+                    <button
+                        type="button"
+                        onClick={() => setPlaying(true)}
+                        aria-label={`Play: ${title}`}
+                        className="absolute inset-0 w-full h-full group"
+                    >
+                        <img src={`/assets/media/${id}.jpg`} alt="" loading="lazy" className="w-full h-full object-cover" />
+                        <span className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors" />
+                        <span className="absolute inset-0 flex items-center justify-center">
+                            <span className="w-16 h-16 rounded-full bg-primary/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <Play className="w-7 h-7 text-white ml-1" fill="currentColor" />
+                            </span>
+                        </span>
+                    </button>
+                )}
+            </div>
+            <div className="p-5">
+                <h3 className="font-bold text-navy text-lg leading-snug">{title}</h3>
+                <p className="text-text-secondary text-sm mt-1">{sub}</p>
+            </div>
+        </motion.div>
     );
 };
 
@@ -70,11 +123,17 @@ export const Watch = () => (
     <section id="watch" className="py-24 bg-background">
         <div className="container mx-auto px-6">
             <div className="max-w-3xl mx-auto text-center mb-14">
-                <h2 className="text-3xl md:text-5xl font-bold font-heading text-navy mb-6">What I wish I&apos;d known as a leader</h2>
+                <h2 className="text-3xl md:text-5xl font-bold font-heading text-navy mb-6">What I wish I'd known as a leader</h2>
                 <p className="text-xl text-text-secondary">Short, plain talks on what keeps a team honest and a system working.</p>
             </div>
 
-            <Carousel />
+            <div className="flex flex-col sm:flex-row sm:items-start gap-6 max-w-4xl mx-auto">
+                {VIDEOS.map((v, i) => (
+                    <VideoCard key={v.id} {...v} delay={i * 0.1} />
+                ))}
+            </div>
+
+            <ShortsScroller />
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
