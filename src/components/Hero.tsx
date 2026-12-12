@@ -5,7 +5,7 @@ import { ArrowRight, Play, X } from 'lucide-react';
 
 const HERO_VIDEOS = [
     { id: 'VB2zKRbt3Bk', poster: '/assets/images/tedx-stage.jpg', alt: 'Dan Cox at the TEDx St. George stage', caption: 'Dan Cox at TEDx St. George', title: 'Dan Cox at TEDx St. George: Elevating Expertise' },
-    { id: '3w3L6m6tDF8', poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', alt: "Matthew Cox interview with Kevin O'Leary", caption: "Matthew's interview with Kevin O'Leary", title: "Matthew's interview with Kevin O'Leary" },
+    { id: '3w3L6m6tDF8', poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', alt: "Matthew Cox interview with Kevin Harrington", caption: "Matthew's interview with Kevin Harrington", title: "Matthew's interview with Kevin Harrington" },
 ];
 
 export const Hero = () => {
