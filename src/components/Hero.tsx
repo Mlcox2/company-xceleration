@@ -4,8 +4,8 @@ import { Button } from './Button';
 import { ArrowRight, Play, X } from 'lucide-react';
 
 const HERO_VIDEOS = [
-    { id: 'VB2zKRbt3Bk', poster: '/assets/images/tedx-stage.jpg', alt: 'Dan Cox at the TEDx St. George stage', caption: 'Dan Cox at TEDx St. George', title: 'Dan Cox at TEDx St. George: Elevating Expertise' },
-    { id: '3w3L6m6tDF8', poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', alt: "Matthew Cox interview with Kevin Harrington", caption: "Matthew's interview with Kevin Harrington", title: "Matthew's interview with Kevin Harrington" },
+    { id: 'VB2zKRbt3Bk', poster: '/assets/images/tedx-stage.jpg', alt: 'Dan Cox at the TEDx St. George stage', caption: 'Dan Cox at TEDx St. George', sub: '', title: 'Dan Cox at TEDx St. George: Elevating Expertise' },
+    { id: '3w3L6m6tDF8', poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', alt: "Matthew Cox interview with Kevin Harrington", caption: "Matthew's interview with Kevin Harrington", sub: 'Original Shark Tank investor and infomercial pioneer', title: "Matthew's interview with Kevin Harrington" },
 ];
 
 export const Hero = () => {
@@ -75,6 +75,7 @@ export const Hero = () => {
                                 </div>
                                 <div className="absolute bottom-0 inset-x-0 px-5 py-3 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-semibold">
                                     {v.caption}
+                                    {v.sub && <span className="block text-xs font-normal text-white/80 mt-0.5">{v.sub}</span>}
                                 </div>
                             </div>
                         </motion.div>
