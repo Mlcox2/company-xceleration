@@ -15,6 +15,7 @@ export const LEAD_SYSTEM_SPECIALISTS = [
     "Dr. Michael Hatch",
     "Tara Elwess",
     "Francisco Servin",
+    "Dr. Stefanie Hui",
 ] as const;
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -83,7 +84,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     },
     {
         name: "Dr. Stefanie Hui",
-        role: "Senior Consultant, Strategic Partner | S.N.H Consulting",
+        role: "Lead Executive Coach | Event Specialist",
         image: "/assets/images/snh-consultant.jpg",
         bio: "Bio coming soon."
     },
