@@ -17,7 +17,7 @@ const TALKS: { id: string; who: string; title: string; poster: string; pos: stri
     { id: 'reel', who: 'Matthew and Dan Cox', label: 'Speaker reel', title: 'Watch the 90 second reel', poster: '/assets/images/speaker-reel-poster.jpg', pos: 'object-center', src: '/assets/video/speaker-reel.mp4' },
     { id: 'o7q4RdmEbSU', who: 'Matthew Cox', title: 'Beyond Labels: Navigating Learning Disabilities with Courage', poster: '/assets/images/tedx-stage.jpg', pos: 'object-center' },
     { id: 'VB2zKRbt3Bk', who: 'Dan Cox', title: 'Elevating Expertise: How Skill Synergy Shapes Success', poster: '/assets/images/speaker-dan.jpg', pos: 'object-[50%_30%]' },
-    { id: '3w3L6m6tDF8', who: 'Matthew Cox', label: 'Matthew Cox | Interview', title: "Matthew's interview with Kevin Harrington", poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', pos: 'object-center' },
+    { id: '3w3L6m6tDF8', who: 'Matthew Cox', label: 'Matthew Cox | Interview', title: "Matthew's interview with Kevin Harrington, original Shark Tank investor and infomercial pioneer", poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', pos: 'object-center' },
 ];
 
 const PROOF = [
