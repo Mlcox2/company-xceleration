@@ -3,6 +3,13 @@ import { Linkedin } from 'lucide-react';
 import { TEAM_MEMBERS, LEAD_SYSTEM_SPECIALISTS } from '../data/teamMembers';
 
 const leadSystemSpecialists = TEAM_MEMBERS.filter((member) => LEAD_SYSTEM_SPECIALISTS.includes(member.name as typeof LEAD_SYSTEM_SPECIALISTS[number]));
+const leadRows: string[][] = [
+    ['Matthew Cox, MPA, HonD'],
+    ['Dan Cox', 'Kim Riggs'],
+    ['Tara Elwess', 'Francisco Servin'],
+    ['Dr. Michael Hatch', 'Dr. Stefanie Hui'],
+];
+const leadRowMembers = leadRows.map((row) => row.map((name) => leadSystemSpecialists.find((m) => m.name === name)).filter((m): m is NonNullable<typeof m> => Boolean(m)));
 const scalingPartners = TEAM_MEMBERS.filter((member) => !LEAD_SYSTEM_SPECIALISTS.includes(member.name as typeof LEAD_SYSTEM_SPECIALISTS[number]));
 
 export const TeamMember = ({ name, role, image, delay, bio, shortBio, linkedin }: { name: string, role: string, image: string, delay: number, bio?: string, shortBio?: string, linkedin?: string }) => (
@@ -48,13 +55,17 @@ export const Team = ({ leadsOnly = false }: { leadsOnly?: boolean }) => {
                     </p>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto mb-20">
-                    {leadSystemSpecialists.map((member, index) => (
-                        <div key={member.name} className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
-                            <TeamMember
-                                {...member}
-                                delay={0.1 * (index + 1)}
-                            />
+                <div className="flex flex-col gap-6 max-w-4xl mx-auto mb-20">
+                    {leadRowMembers.map((row, rowIndex) => (
+                        <div key={rowIndex} className="flex flex-wrap justify-center gap-6">
+                            {row.map((member, index) => (
+                                <div key={member.name} className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+                                    <TeamMember
+                                        {...member}
+                                        delay={0.1 * (index + 1)}
+                                    />
+                                </div>
+                            ))}
                         </div>
                     ))}
                 </div>
