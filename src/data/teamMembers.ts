@@ -86,7 +86,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
         name: "Dr. Stefanie Hui",
         role: "Lead Executive Coach | Event Specialist",
         image: "/assets/images/snh-consultant.jpg",
-        bio: "Bio coming soon."
+        bio: "Dr. Stefanie Hui, PhD, is the founder and coordinating consultant of SNH Consulting and a Licensed Alcohol and Drug Counselor. Her background spans behavioral health, addiction treatment and specialty court programs, with deep work in leadership development, organizational training, employee wellness and community initiatives. A 40 Under 40 honoree, she helps people see their own patterns, strengths and stress responses so they can move from overwhelm to clarity, and from ideas to action."
     },
     {
         name: "Bill Teel, MS, PSDS",
