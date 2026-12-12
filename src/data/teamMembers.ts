@@ -15,6 +15,7 @@ export const LEAD_SYSTEM_SPECIALISTS = [
     "Dr. Michael Hatch",
     "Tara Elwess",
     "Francisco Servin",
+    "Dr. Stefanie Hui",
 ] as const;
 
 export const TEAM_MEMBERS: TeamMember[] = [
