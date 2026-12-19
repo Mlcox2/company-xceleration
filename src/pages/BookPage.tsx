@@ -274,7 +274,7 @@ export const BookPage = () => {
 
                 <section className="container mx-auto px-6 py-20 max-w-3xl text-center">
                     <h2 className="text-3xl md:text-4xl font-bold text-navy font-heading mb-6">
-                        Your people are ready. Give them the playbook.
+                        Most CEOs hope the middle is working. This book shows you how to know.
                     </h2>
                     <Button size="lg" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         Join the waitlist
