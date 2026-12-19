@@ -58,7 +58,7 @@ export const BookPage = () => {
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
-            <Seo path="/book" title="The Hidden Operating System | Book by Matthew and Dan Cox" description="Register early for The Hidden Operating System by Matthew and Dan Cox, on the invisible patterns that decide whether a team holds together." />
+            <Seo path="/book" title="The Hidden Operating System | Book by Matthew and Dan Cox" description="Coming 2027. Join the waitlist for The Hidden Operating System by Matthew and Dan Cox, on the invisible patterns that decide whether a team holds together." />
             <Navbar />
 
             <main className="pt-32">
@@ -78,7 +78,7 @@ export const BookPage = () => {
 
                         <div>
                             <div className="inline-block px-4 py-2 rounded-full bg-accent/10 border border-accent/30 text-accent-dark mb-6">
-                                <span className="font-semibold text-sm tracking-wide uppercase">Pre-order list open</span>
+                                <span className="font-semibold text-sm tracking-wide uppercase">Coming 2027. Waitlist open</span>
                             </div>
                             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-navy font-heading leading-tight">
                                 The Hidden Operating System
@@ -87,7 +87,7 @@ export const BookPage = () => {
                                 CEOs are carrying the weight. Managers are stuck in the middle, holding it all together. And great systems stall for one reason: people.
                             </p>
                             <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                                Matthew and Dan Cox wrote the book for the middle, where behavior decides whether the system works. Get on the pre-order list and you'll be first to know the day it's available.
+                                Matthew and Dan Cox wrote the book for the middle, where behavior decides whether the system works. Join the waitlist and you'll get the launch date, the first look, and first access to the team offer below.
                             </p>
 
                             {submitted ? (
@@ -96,12 +96,12 @@ export const BookPage = () => {
                                     <div>
                                         <p className="font-bold text-navy mb-1">You're on the list</p>
                                         <p className="text-text-secondary">
-                                            Thanks, {firstName.trim()}. We'll email you the moment The Hidden Operating System is available.
+                                            Thanks, {firstName.trim()}. We'll email you the launch date for The Hidden Operating System, and you'll hear about the team offer first.
                                         </p>
                                     </div>
                                 </div>
                             ) : (
-                                <form onSubmit={handleSubmit} id="book-preorder-form" name="book-preorder" className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4" noValidate>
+                                <form onSubmit={handleSubmit} id="book-waitlist-form" name="book-waitlist" className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4" noValidate>
                                     <div className="grid sm:grid-cols-2 gap-4">
                                         <label className="block">
                                             <span className="block text-sm font-medium text-navy mb-1">First name</span>
@@ -153,11 +153,11 @@ export const BookPage = () => {
                                     </label>
                                     {error && <p className="text-sm text-red-600">{error}</p>}
                                     <Button type="submit" size="lg" fullWidth className="group">
-                                        Pre-order your copy
+                                        Join the waitlist
                                         <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </Button>
                                     <p className="text-xs text-text-secondary text-center">
-                                        No payment today. We'll email you the moment it's available.
+                                        No payment. Just your name and email. We'll reach out when the book has a date.
                                     </p>
                                 </form>
                             )}
@@ -189,12 +189,27 @@ export const BookPage = () => {
                     </div>
                 </section>
 
+                <section className="container mx-auto px-6 py-20">
+                    <div className="max-w-4xl mx-auto bg-navy text-white rounded-3xl p-10 md:p-14 text-center shadow-lg">
+                        <p className="text-sm font-semibold tracking-wide uppercase text-accent mb-4">For CEOs and owners</p>
+                        <h2 className="text-3xl md:text-4xl font-bold font-heading mb-6">
+                            Buy ten. Get your team's audit.
+                        </h2>
+                        <p className="text-lg text-white/85 leading-relaxed mb-8 max-w-2xl mx-auto">
+                            The book is built around self-audits. With the purchase of 10 books or more, your managers each take the audit and you get a team audit: a 45-minute call with Matthew or Dan walking through what it says about your team.
+                        </p>
+                        <Button size="lg" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                            Put me first in line
+                        </Button>
+                    </div>
+                </section>
+
                 <section className="container mx-auto px-6 py-20 max-w-3xl text-center">
                     <h2 className="text-3xl md:text-4xl font-bold text-navy font-heading mb-6">
                         Your people are ready. Give them the playbook.
                     </h2>
                     <Button size="lg" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                        Pre-order your copy
+                        Join the waitlist
                     </Button>
                 </section>
             </main>
