@@ -7,7 +7,7 @@ import { SPEAKER_QA } from '../data/seoFaqs';
 import { CourageTour } from '../components/CourageTour';
 import { TEAM_MEMBERS } from '../data/teamMembers';
 import { Button } from '../components/Button';
-import { Play, Phone, Mail, Check } from 'lucide-react';
+import { Play, Phone, Mail, Check, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 
@@ -20,22 +20,24 @@ const TALKS: { id: string; who: string; title: string; poster: string; pos: stri
     { id: '3w3L6m6tDF8', who: 'Matthew Cox', label: 'Interview with Kevin Harrington', title: "Kevin Harrington interviews Matthew Cox, original Shark Tank investor and infomercial pioneer", poster: 'https://i.ytimg.com/vi/3w3L6m6tDF8/hqdefault.jpg', pos: 'object-center' },
 ];
 
+const BROCHURE = '/assets/docs/matthew-and-dan-cox-speaking-brochure.pdf';
+
 const PROOF = [
     ['TEDx speakers', 'Both brothers have given TEDx St. George talks.'],
-    ['Leadership and scaling coaches', 'They coach CEOs and leadership teams.'],
+    ['System specialists', 'They help owners stop being the bottleneck.'],
     ['Authors', 'The Hidden Operating System, and The Courage to Learn Differently.'],
-    ['Built a 190-employee company', 'In two states, then sold it.'],
+    ['Built a 190-employee company', 'A few outpatient clinics and one inpatient facility, sold in 2021.'],
 ];
 
 const REQUESTED = [
-    { n: '01', t: 'Building in the Worst System in America', f: 'For behavioral health and healthcare leaders', d: 'What scaling to 190 people in the 51st-ranked state taught us about compliance, culture and speed.' },
+    { n: '01', t: 'Building in the Hardest Market in America', f: 'For behavioral health and healthcare leaders', d: 'What scaling to about 190 people in the 51st ranked state taught us about compliance, culture, and speed.' },
     { n: '02', t: '190 Employees, 51st Place', f: 'For business owners, EO and Vistage groups', d: 'Two brothers, no playbook, and the leadership system that kept a fast-growing company aligned.' },
     { n: '03', t: 'The Hidden Operating System (Workshop)', f: 'For leadership teams', d: 'Your team maps the human behavior that quietly runs your organization and leaves with a plan to run on Monday.' },
 ];
 
 const QUOTES = [
-    { q: 'We were able to implement many things that were advised to us as a team, such as trainings and meeting styles.', a: 'Coaching client, technology company' },
-    { q: 'Our workflow processes have been improved. The company has a better depiction of its challenges.', a: 'Coaching client, technology company' },
+    { q: 'We were able to implement many things that were advised to us as a team, such as trainings and meeting styles.', a: 'Client, technology company' },
+    { q: 'Our workflow processes have been improved. The company has a better depiction of its challenges.', a: 'Client, technology company' },
     { q: 'These exceptional leaders have walked the walk, and they passionately share their next-generation techniques for leading change effectively.', a: 'Dr. Martha Batorski, CEO of BSA Financial Services' },
 ];
 
@@ -59,17 +61,17 @@ const SPEAKERS: Speaker[] = [
     {
         name: 'Matthew Cox, MPA, HonD',
         short: 'Matthew',
-        role: 'TEDx Speaker | Author | Executive Coach',
+        role: 'TEDx Speaker | Author | System Specialist, Company Xceleration',
         photo: '/assets/images/speaker-matthew.jpg',
         focus: 'object-[50%_35%]',
-        topics: ['Building in the worst system in America', '190 employees, 51st place', 'Learning differently'],
-        bio: 'Matthew is a TEDx speaker, the author of The Courage to Learn Differently, and holds a Master of Public Administration. He coaches CEOs and leadership teams through Company Xceleration, and with his brother Dan grew a behavioral health company to 190 employees and five locations across Nevada and Arizona.',
+        topics: ['Building in the hardest market in America', '190 employees, 51st place', 'Learning differently'],
+        bio: 'Matthew is a TEDx speaker, the author of The Courage to Learn Differently, and holds a Master of Public Administration. With his brother Dan he built a behavioral health company of a few outpatient clinics and one inpatient facility, about 190 people in the hardest market in the country, and exited in 2021. Through Company Xceleration, Matthew and Dan help owners stabilize the middle, the layer where scale usually breaks.',
         talk: 'o7q4RdmEbSU',
     },
     {
         name: 'Dan Cox',
         short: 'Dan',
-        role: 'TEDx Speaker | Executive Coach | Motivational Interviewing Trainer',
+        role: 'TEDx Speaker | System Specialist, Company Xceleration | Motivational Interviewing Trainer',
         photo: '/assets/images/speaker-dan.jpg',
         focus: 'object-[50%_30%]',
         topics: ['Elevating expertise', 'Leading in human services', 'Operational success'],
@@ -229,7 +231,7 @@ export const SpeakersPage = () => {
                                 Speakers who build organizations that hold together
                             </motion.h1>
                             <p className="text-xl text-white/80">
-                                Matthew and Dan Cox are TEDx speakers, leadership coaches and authors. They inspire, equip and challenge your attendees to lead through change.
+                                Matthew and Dan Cox are TEDx speakers, authors, and the system guys in healthcare. They stabilize the middle so organizations hold together as they scale.
                             </p>
                         </div>
 
@@ -280,7 +282,17 @@ export const SpeakersPage = () => {
                             <div className="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto mb-8">
                                 {AVAILABLE.map((a) => <span key={a} className="px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-sm font-semibold">{a}</span>)}
                             </div>
-                            <Button variant="inverse" size="lg" onClick={() => (window.location.href = '#book')}>Check availability</Button>
+                            <div className="flex flex-wrap justify-center gap-4">
+                                <Button variant="inverse" size="lg" onClick={() => (window.location.href = '#book')}>Check availability</Button>
+                                <a
+                                    href={BROCHURE}
+                                    download
+                                    className="inline-flex items-center justify-center h-14 px-8 text-lg rounded-lg font-medium bg-white text-navy border-2 border-white hover:bg-white/90 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+                                >
+                                    <Download className="w-5 h-5 mr-2" />
+                                    Download the speaking brochure
+                                </a>
+                            </div>
                             <p className="text-white/60 text-sm mt-3">Matthew and Dan accept a limited number of bookings per year.</p>
                         </div>
                     </div>
@@ -379,6 +391,7 @@ export const SpeakersPage = () => {
                             <div className="space-y-2 text-sm">
                                 <a href="tel:7028170212" className="flex items-center gap-3 text-white/90 hover:text-white"><Phone size={18} /> 702-817-0212</a>
                                 <a href="mailto:matthew@xcel.team" className="flex items-center gap-3 text-white/90 hover:text-white"><Mail size={18} /> matthew@xcel.team</a>
+                                <a href={BROCHURE} download className="flex items-center gap-3 text-white/90 hover:text-white"><Download size={18} /> Speaking brochure (PDF)</a>
                             </div>
                         </div>
                         <InquiryForm who={who} setWho={setWho} />

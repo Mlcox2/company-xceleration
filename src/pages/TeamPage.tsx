@@ -100,7 +100,7 @@ export const TeamPage = () => {
 
     return (
         <div className="bg-background min-h-screen text-text-primary font-body">
-            <Seo path="/team" title="Our Team | Company Xceleration" description="Meet the operators, coaches and specialists at Company Xceleration, led by brothers Matthew and Dan Cox." />
+            <Seo path="/team" title="Our Team | Company Xceleration" description="Meet the operators and system specialists at Company Xceleration, led by brothers Matthew and Dan Cox." />
             <Navbar />
 
             <main className="pt-32">
@@ -116,7 +116,7 @@ export const TeamPage = () => {
                         The people who will work with you.
                     </motion.h1>
                     <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-                        We aren't just coaches. We are operators who have built, scaled, and exited companies.
+                        We are system specialists and operators who have built, scaled, and exited companies.
                     </p>
                 </section>
 

@@ -51,7 +51,7 @@ export const Team = ({ leadsOnly = false }: { leadsOnly?: boolean }) => {
                 <div className="text-center mb-16">
                     <h2 className="text-3xl md:text-5xl font-bold mb-6 font-heading text-navy">Lead System Specialists</h2>
                     <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-                        We aren't just coaches. We are operators who have built, scaled, and exited companies.
+                        We are system specialists and operators who have built, scaled, and exited companies.
                     </p>
                 </div>
 
