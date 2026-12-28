@@ -16,18 +16,18 @@ export const FinalCTA = () => {
                     className="max-w-3xl mx-auto text-center"
                 >
                     <h2 className="text-4xl md:text-6xl font-bold mb-6 font-heading text-white">
-                        See what your business really runs on.
+                        We learned it the hard way, so you don’t have to.
                     </h2>
                     <p className="text-xl text-slate-300 mb-10 leading-relaxed">
-                        Start with the free assessment and get your results in minutes, or book a free discovery call.
+                        Bring us the last three decisions that came back to you. We’ll help you work out which ones belong to your managers.
                     </p>
                     <div className="flex flex-wrap gap-4 justify-center">
-                        <Button size="lg" className="group" onClick={() => window.location.href = '/assessment'}>
-                            Take Free Assessment
-                            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        <Button size="lg" className="group" onClick={() => window.location.href = '/booking'}>
+                            Book a free 30-minute call
+                            <ArrowRight className="ml-2 w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform" />
                         </Button>
-                        <Button variant="inverse" size="lg" onClick={() => window.location.href = '/booking'}>
-                            Book A Free Discovery Call
+                        <Button variant="inverse" size="lg" onClick={() => window.location.href = '/assessment'}>
+                            Take the free assessment
                         </Button>
                     </div>
                 </motion.div>

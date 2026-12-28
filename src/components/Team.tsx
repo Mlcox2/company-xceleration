@@ -46,12 +46,14 @@ export const TeamMember = ({ name, role, image, delay, bio, shortBio, linkedin }
 
 export const Team = ({ leadsOnly = false }: { leadsOnly?: boolean }) => {
     return (
-        <section id="team" className="py-24 bg-white border-y border-slate-200">
+        <section id="team" className={`py-24 ${leadsOnly ? 'bg-background' : 'bg-white border-y border-slate-200'}`}>
             <div className="container mx-auto px-6">
                 <div className="text-center mb-16">
                     <h2 className="text-3xl md:text-5xl font-bold mb-6 font-heading text-navy">Lead System Specialists</h2>
                     <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-                        We are system specialists and operators who have built, scaled, and exited companies.
+                        {leadsOnly
+                            ? 'These are the people who work with you and your managers.'
+                            : 'We are system specialists and operators who have built, scaled, and exited companies.'}
                     </p>
                 </div>
 

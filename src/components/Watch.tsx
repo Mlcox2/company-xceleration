@@ -104,8 +104,8 @@ export const Watch = () => (
     <section id="watch" className="py-24 bg-background">
         <div className="container mx-auto px-6">
             <div className="max-w-3xl mx-auto text-center mb-14">
-                <h2 className="text-3xl md:text-5xl font-bold font-heading text-navy mb-6">What I wish I&apos;d known as a leader</h2>
-                <p className="text-xl text-text-secondary">Short, plain talks on what keeps a team honest and a system working.</p>
+                <h2 className="text-3xl md:text-5xl font-bold font-heading text-navy mb-6">Short talks for you and your managers</h2>
+                <p className="text-xl text-text-secondary">Plain talk about trust, feedback and change. Watch one before your next team meeting.</p>
             </div>
 
             <Carousel />

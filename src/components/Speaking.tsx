@@ -46,13 +46,13 @@ export const Speaking = () => (
                     Book the brothers for your stage.
                 </h2>
                 <p className="text-xl text-white/80 mb-6 leading-relaxed">
-                    Matthew and Dan Cox speak on what happens to people when a system rolls out. Dan took the idea to the TEDx stage. Keynotes and workshops for leadership teams, associations and healthcare conferences.
+                    Your audience will hear what happens to people when a new system rolls out, and what a leader can do about it. Matthew and Dan give keynotes and workshops for leadership teams, associations and healthcare conferences.
                 </p>
                 <p className="text-sm font-bold tracking-[0.15em] uppercase text-accent mb-8">
                     {TOPICS.join('  /  ')}
                 </p>
                 <Button size="lg" className="group" onClick={() => (window.location.href = '/speakers')}>
-                    Book Us To Speak
+                    Book us to speak
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
             </motion.div>

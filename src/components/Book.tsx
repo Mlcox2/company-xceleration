@@ -28,11 +28,8 @@ export const Book = () => {
                         <h2 className="text-3xl md:text-5xl font-bold mb-6 text-navy font-heading">
                             The Hidden Operating System
                         </h2>
-                        <p className="text-xl text-text-secondary mb-4 leading-relaxed">
-                            The real operating system in your company isn't software. It's human behavior.
-                        </p>
-                        <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                            Matthew and Dan Cox show middle managers, and the leaders above them, how behavioral habits shape every team. You'll learn to audit your own patterns and rebuild the ones holding your people back.
+                        <p className="text-xl text-text-secondary mb-8 leading-relaxed">
+                            Your business runs on a hidden operating system, and most leaders never see it. It’s how your people behave once your plan reaches them. Matthew and Dan Cox show you and your managers how to spot the habits holding your team back, and how to change them.
                         </p>
                         <div className="flex flex-wrap gap-4">
                             <Button

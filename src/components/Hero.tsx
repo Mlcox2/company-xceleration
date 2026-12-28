@@ -14,7 +14,7 @@ export const Hero = () => {
     const closeVideo = () => setActiveVideo(null);
 
     return (
-        <section className="relative min-h-screen flex items-center pt-28 overflow-hidden bg-background">
+        <section className="relative min-h-screen flex items-center pt-28 pb-8 overflow-hidden bg-background">
             <div className="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -22,24 +22,24 @@ export const Hero = () => {
                     transition={{ duration: 0.8 }}
                 >
                     <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary mb-6">
-                        <span className="font-semibold text-sm tracking-wide uppercase">Operational Freedom & Scale</span>
+                        <span className="font-semibold text-sm tracking-wide uppercase">For healthcare owners and growing companies</span>
                     </div>
 
                     <h1 className="text-5xl lg:text-7xl font-bold leading-tight mb-6 text-navy font-heading">
-                        Your Business Runs on a <span className="text-primary">Hidden Operating System</span>. Most Leaders Never See It.
+                        Does <span className="text-primary">every hard decision</span> still land on you?
                     </h1>
 
                     <p className="text-xl text-text-secondary mb-8 leading-relaxed max-w-lg font-body">
-                        Led by operators who’ve built, scaled and sold real companies, Company Xceleration helps leaders make any operating system hold, from the boardroom to the floor. Free 30-minute consult. No pressure. Just clarity.
+                        We train your managers to make the calls that are theirs, so you get your time back.
                     </p>
 
                     <div className="flex flex-wrap gap-4">
-                        <Button size="lg" className="group" onClick={() => window.location.href = '/assessment'}>
-                            Take Free Assessment
-                            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        <Button size="lg" className="group" onClick={() => window.location.href = '/booking'}>
+                            Book a free 30-minute call
+                            <ArrowRight className="ml-2 w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform" />
                         </Button>
-                        <Button variant="secondary" size="lg" onClick={() => window.location.href = '/booking'}>
-                            Book A Free Discovery Call
+                        <Button variant="secondary" size="lg" onClick={() => window.location.href = '/assessment'}>
+                            Take the free assessment
                         </Button>
                     </div>
 
